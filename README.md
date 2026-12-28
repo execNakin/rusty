@@ -12,7 +12,7 @@ cd rusty
 cargo run --locked --release -p rusty
 ```
 
-Play a track and choose **Full screen** from the player menu to open the Vinyl player. Rusty stores its own settings and sign-in data and skips Rustify’s automatic update check.
+Play a track and expand the player from the playback bar to open Vinyl. You can switch between windowed and full-screen playback from the player menu. Rusty uses Liquid Glass for its interface. Rusty stores its own settings and sign-in data and skips Rustify’s automatic update check.
 
 ## Features
 

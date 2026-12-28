@@ -858,8 +858,9 @@ impl Desk {
             }.clamp(0., 1.);
             let height = (level * range).max(1.5);
             let x = graph.left() + (i as f32 + 0.5) * pitch;
+            let tip = accent_color().lerp(Color::white(0.9), 0.35);
             ui.painter().gradient(rect(x - width * 0.5, floor - height, width, height),
-                Corner::Capsule, Color::white(0.05 + 0.2 * level),
+                Corner::Capsule, tip.fade(0.06 + 0.32 * level),
                 Color::white(0.04), vec2(0., 1.));
         }
     }

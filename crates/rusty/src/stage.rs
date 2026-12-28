@@ -115,7 +115,7 @@ impl Desk {
             if t > 0.5 && !css::spotify() && !self.v.fullscreen {
                 self.dj_button(ui, sub(a, a.width() - 40., 0., 40., 40.))
             }
-            if self.v.fullscreen && sung == 0. && a.height() >= 320. && a.width() >= 320. {
+            if (self.v.fullscreen || self.extra.skin == Some(Skin::Glass)) && sung == 0. && a.height() >= 320. && a.width() >= 320. {
                 if let Some(song) = playing.as_ref().filter(|t| t.narration.is_none()) {
                     self.vinyl_stage(ui, a, song);
                     return;

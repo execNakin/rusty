@@ -1,10 +1,19 @@
 use super::*;
+use rusty_player::Spectrum;
+use std::time::Duration;
+
+/// Bars of the spectrum around the record.
+const RING: usize = 64;
 
 #[derive(Default)]
 pub(super) struct Record {
     surface: Option<ImageId>,
     angle: f32,
     last: Option<f64>,
+    spectrum: Option<Spectrum>,
+    levels: Vec<f32>,
+    edges: Vec<f32>,
+    sampled: f64,
 }
 
 impl Record {
@@ -41,6 +50,13 @@ fn surface(ctx: &mut Context) -> ImageId {
     ctx.add_image(N as u32, N as u32, pixels)
 }
 
+/// A vivid color from the cover, or the accent when it has none.
+fn glow_color(song: &Track) -> Color {
+    let Some(hex) = song.color else { return accent_color() };
+    let (h, s, _) = Color::hex(hex).to_hsv();
+    Color::from_hsv(h, s.max(0.45), 0.78)
+}
+
 impl Desk {
     pub(super) fn vinyl_stage(&mut self, ui: &mut Ui, a: Rect, song: &Track) {
         let w = a.width();
@@ -49,19 +65,84 @@ impl Desk {
         let d = (a.height() - bottom - 24.).min(w * 0.64).min(800.);
         let disc = Rect::from_center_size(a.center() - vec2(0., bottom * 0.5), vec2(d, d));
         let mid = disc.center();
-        let running = self.audio.is_playing() && !ui.ctx.theme.reduce_motion;
+        let live = self.audio.is_playing();
+        let running = live && !ui.ctx.theme.reduce_motion;
+        let remote = self.remote_target().is_some();
+        let no_spectrum = self.extra.eq_no_spectrum;
         let record = &mut self.v.stage.vinyl;
         record.advance(ui.ctx.time, running);
         if running {
-            ui.ctx.request_repaint_after(std::time::Duration::from_millis(33));
+            ui.ctx.request_repaint_after(Duration::from_millis(33));
         }
         let angle = record.angle;
+        let glow = glow_color(song);
+
+        // Spectrum taps the same equalizer output the equalizer page reads, and goes quiet without sound.
+        record.levels.resize(RING, 0.);
+        if record.edges.len() != RING + 1 {
+            record.edges = (0..=RING)
+                .map(|k| 20. * 1000f32.powf(k as f32 / RING as f32))
+                .collect();
+        }
+        let mut energy = 0.;
+        if !remote && !no_spectrum {
+            if live {
+                let period = if self.extra.eco || self.extra.reduce { 0.085 } else { 0.033 };
+                let t = ui.ctx.time;
+                if t - record.sampled >= period {
+                    record
+                        .spectrum
+                        .get_or_insert_with(Spectrum::default)
+                        .read(self.player.equalizer(), &record.edges, &mut record.levels);
+                    record.sampled = t;
+                }
+            } else {
+                for v in &mut record.levels {
+                    *v *= 0.86;
+                }
+                if record.levels.iter().any(|v| *v > 0.01) {
+                    ui.ctx.request_repaint_after(Duration::from_millis(33));
+                }
+            }
+            energy = record.levels.iter().take(RING / 4).sum::<f32>() / (RING as f32 / 4.);
+        }
+
+        // A soft halo in the cover's color, breathing with the bass.
+        let halo = ui.ctx.animate(Id::new("vinyl-halo"), (0.26 + 0.22 * energy.clamp(0., 1.)).min(0.75), Tuning::SMOOTH);
+        ui.painter().shadow(disc, d / 2., 72., glow.fade(halo));
+
+        // The ring of bars sits just outside the edge and grows outward with the music.
+        if energy > 0.001 || record.levels.iter().any(|v| *v > 0.001) {
+            let r0 = d * 0.5 + 10.;
+            let longest = (d * 0.055).min(44.);
+            let step = std::f32::consts::TAU / RING as f32;
+            let mut p = ui.painter();
+            for (i, v) in record.levels.iter().enumerate() {
+                let level = v.clamp(0., 1.);
+                if level < 0.004 {
+                    continue;
+                }
+                let len = 2. + longest * level;
+                let start = i as f32 * step - step * 0.5 + step * 0.24;
+                let sweep = step * 0.52;
+                p.arc(
+                    mid,
+                    r0 + longest * 0.5,
+                    len,
+                    start,
+                    sweep,
+                    glow.fade(0.20 + 0.45 * level),
+                    glow.lerp(WHITE, 0.55).fade(0.30 + 0.6 * level),
+                );
+            }
+        }
+
         let id = *record.surface.get_or_insert_with(|| surface(ui.ctx));
         let label = disc.shrink(d * 0.177);
         let p = &mut ui.painter();
         p.shadow(disc, d / 2., 28., Color::black(0.55));
         p.image(disc, d / 2., id, rect(0., 0., 1., 1.), Color::WHITE);
-        p.stroke(disc, d / 2., 1., Color::hex(0xf1ba90).fade(0.45));
+        p.stroke(disc, d / 2., 1., glow.lerp(WHITE, 0.55).fade(0.5));
         if let Some((id, fade, aspect)) = self.photo_ready(ui.ctx, &song.art, label.width()) {
             ui.painter()
                 .turned(angle, |p| p.image(label, d / 2., id, fill_uv(aspect, label), Color::white(fade)));
@@ -71,6 +152,37 @@ impl Desk {
         let hub = disc.shrink(d * 0.466);
         ui.painter().fill(hub, d / 2., Color::hex(0x120e10));
         ui.painter().stroke(hub, d / 2., 1.5, Color::white(0.32));
+
+        // A tonearm from the top right: off the record while stopped, on the grooves while playing.
+        let on = ui.ctx.animate_bool(Id::new("vinyl-arm"), live, Tuning::new(0.55, 0.78)).clamp(0., 1.);
+        if d >= 180. {
+            let pivot = mid + vec2(d * 0.50, -d * 0.44);
+            let rest = mid + vec2(d * 0.68, -d * 0.02);
+            let play = mid + vec2(d * 0.34, d * 0.11);
+            let end = rest.lerp(play, on);
+            let dir = (end - pivot).normalized();
+            let back = pivot - dir * d * 0.11;
+            let metal = Color::hex(0x30292b);
+            let shine = Color::white(0.32);
+            {
+                let mut p = ui.painter();
+                p.line(back, end, d * 0.016, Color::black(0.35));
+                p.line(pivot, end, d * 0.014, metal);
+                p.line(pivot + dir * d * 0.02, end, d * 0.004, shine);
+                p.line(back, pivot, d * 0.036, Color::hex(0x201b1d));
+                p.line(back, pivot, d * 0.008, Color::white(0.18));
+                let head = Rect::from_center_size(end, vec2(d * 0.07, d * 0.028));
+                p.turned(dir.y.atan2(dir.x), |p| {
+                    p.fill(head, Corner::Capsule, Color::hex(0x1b1618));
+                    p.stroke(head, Corner::Capsule, 1., glow.fade(0.55));
+                });
+                let base = Rect::from_center_size(pivot, Vec2::splat(d * 0.11));
+                p.fill(base, d * 0.055, metal);
+                p.stroke(base, d * 0.055, 1.2, Color::white(0.22));
+                p.fill(Rect::from_center_size(pivot, Vec2::splat(d * 0.04)), d * 0.02, Color::hex(0x120e10));
+            }
+        }
+
         if ui.ctx.input.pointer.is_none_or(|pt| (pt - mid).length() <= d / 2.) {
             let r = hit(ui, "art", disc, if self.audio.is_on() { tr("Pause") } else { tr("Play") }).0;
             if r.clicked() {
@@ -85,24 +197,25 @@ impl Desk {
             let offset = d * 0.5 + (w - d) * 0.25;
             let card = |side: f32| Rect::from_center_size(mid + vec2(side * offset, 0.), vec2(cw, h));
             if let Some(prev) = self.audio.previous.clone() {
-                self.vinyl_card(ui, card(-1.), &prev, -1);
+                self.vinyl_card(ui, card(-1.), &prev, -1, glow);
             }
             let queue = self.audio.upcoming.clone();
             if let Some(next) = queue.first() {
-                self.vinyl_card(ui, card(1.), &next.track, 1);
+                self.vinyl_card(ui, card(1.), &next.track, 1, glow);
             }
         }
         let width = w.min(660.);
         self.deck(ui, sub(a, (w - width) * 0.5, disc.bottom() - a.top() - 24., width, DECK), Some(a));
     }
 
-    fn vinyl_card(&mut self, ui: &mut Ui, a: Rect, track: &Track, step: i8) {
+    fn vinyl_card(&mut self, ui: &mut Ui, a: Rect, track: &Track, step: i8, glow: Color) {
         let caption = if step < 0 { tr("Previous") } else { tr("Next") };
         let (r, hover) = hit(ui, ("vinyl", step), a, &format!("{caption} · {}", track.title));
         let a = a.translate(vec2(0., -4. * hover));
-        let rim = Color::hex(0xffc399);
+        let rim = glow.lerp(Color::hex(0xffc399), 0.5).lerp(WHITE, hover * 0.35);
         ui.painter().turned(-0.035 * step as f32, |p| {
             p.shadow(a, 16., 22., Color::black(0.36));
+            p.shadow(a, 16., 34., glow.fade(0.16 + hover * 0.22));
             p.gradient(a, 16., Color::hex(0x463333).fade(0.86), Color::hex(0x160f18).fade(0.92), vec2(0., 1.));
             p.stroke(a, 16., 1.2, rim.fade(0.38 + hover * 0.5));
         });

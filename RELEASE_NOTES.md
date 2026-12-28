@@ -1,4 +1,11 @@
-# Rusty release notes
+# Rusty 0.2.1
+
+## What’s new
+
+- Liquid Glass is the sole interface theme. Its appearance settings remain available.
+- Vinyl opens from the playback bar and stays visible when switching between windowed and full-screen playback.
+- The record now has a tonearm and cover-colored lighting. The spectrum ring responds to local playback when spectrum visualization is enabled.
+- The equalizer spectrum and the active lyric line use the interface accent color.
 
 ## Initial Rusty source version
 

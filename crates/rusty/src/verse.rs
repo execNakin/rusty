@@ -412,7 +412,16 @@ impl Desk {
                         let at = vec2(left(&main), vr.center().y - height * 0.5);
                         let scale = 1. + if self.extra.reduce { 0. } else { lit * if flat { 0.07 } else if big { 0.12 } else { 0.065 } };
                         let dim = shade(active.is_some_and(|x| n < x), h);
-                        let bright = dim.lerp(WHITE, if on { 1. } else { lit.max(if flat { 0. } else { h * 0.5 }) });
+                        // The line being sung leans toward the accent color, and a short bar sits under it.
+                        let sung_color = WHITE.lerp(accent_color().lerp(WHITE, 0.35), lit * 0.35);
+                        let bright = dim.lerp(sung_color, if on { 1. } else { lit.max(if flat { 0. } else { h * 0.5 }) });
+                        if on && lit > 0.02 && ui.clip.intersects(&vr) {
+                            let (a0, a1) = main.span(0, text.len()).unwrap_or((0., main.size.x));
+                            let bar_w = (a1 - a0) * lit;
+                            let bar = rect(at.x + a0, vr.bottom() + size * 0.02, bar_w.max(2.), (size * 0.06).max(2.));
+                            let lit_c = accent_color().lerp(WHITE, 0.45);
+                            ui.painter().gradient(bar, Corner::Capsule, lit_c.fade(0.9 * lit), lit_c.fade(0.), vec2(1., 0.));
+                        }
                         // The last letters settle while the next line begins.
                         if synced && mode != LyricMode::Line && (on || lit > 0.01) {
                             let mut looks = looks(vwords, text, &main, now, l.is_rtl, mode == LyricMode::Word);

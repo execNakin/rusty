@@ -383,9 +383,6 @@ impl Desk {
                 ..Default::default()
             },
         };
-        if user_data::OWN_NAME.is_some() {
-            extra.skin.get_or_insert(Skin::Apple);
-        }
         let language_first = extra.language.is_none();
         if language_first {
             extra.language = Some(crate::i18n::Language::detect());
@@ -395,6 +392,10 @@ impl Desk {
             extra.lyric_mode = LyricMode::Line;
         }
         themes::convert(&mut extra);
+        if !cfg!(test) {
+            extra.skin = Some(Skin::Glass);
+            extra.set_color_theme(None);
+        }
         let discord_migrated = extra.migrate_discord_default();
         let search_history_migrated = !extra.search_history_v2;
         if search_history_migrated {

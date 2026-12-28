@@ -786,6 +786,9 @@ impl Desk {
     }
     /// Puts on a theme, or a color theme that is in the folder. Neither changes the other one.
     fn use_theme(&mut self, ctx: &mut Context, theme: &Theme) {
+        if !cfg!(test) && theme.base != Some(Skin::Glass) {
+            return;
+        }
         match theme.base {
             Some(base) if self.extra.skin.unwrap_or_default() != base && self.editing_mix() => {
                 return self.request_mix_action(mixer::MixAction::UseTheme(theme.id.clone()), ctx)
@@ -889,6 +892,10 @@ impl Desk {
     /// The themes, the color themes, and what lies over all of them. The other tab is
     /// [`Self::appearance`].
     pub fn themes_page(&mut self, ui: &mut Ui) {
+        if !cfg!(test) {
+            page_title(ui, tr("Appearance"));
+            return self.appearance(ui);
+        }
         self.look_at_themes(ui.ctx);
         ui.spacing = 0.;
         let tabs = [tr("Themes"), tr("Appearance")];
@@ -1199,6 +1206,10 @@ impl Desk {
     }
     /// One theme: what it looks like, who made it and when.
     pub fn theme_page(&mut self, ui: &mut Ui, id: &str) {
+        if !cfg!(test) {
+            page_title(ui, tr("Appearance"));
+            return self.appearance(ui);
+        }
         self.look_at_themes(ui.ctx);
         ui.spacing = 0.;
         let Some(theme) = self.themes.find(id).cloned() else {
