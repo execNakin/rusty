@@ -1,10 +1,10 @@
-# Maintainer: Davidonchik <davidonchik@users.noreply.github.com>
+# Maintainer: execNakin
 pkgname=rusty
 pkgver=0.1.8
 pkgrel=1
 pkgdesc="Independent Spotify client with Liquid Glass UI"
 arch=('x86_64')
-url="https://github.com/Davidonchik/rustify"
+url="https://github.com/execNakin/rusty"
 license=('MIT' 'CC-BY-NC-SA-4.0')
 depends=('alsa-lib' 'gcc-libs' 'glibc' 'libx11' 'libxkbcommon' 'openssl' 'vulkan-icd-loader' 'wayland' 'zlib' 'zstd')
 makedepends=('cargo' 'pkgconf' 'vulkan-headers')

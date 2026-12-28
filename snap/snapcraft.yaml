@@ -13,9 +13,9 @@ description: |
 grade: stable
 confinement: strict
 license: MIT AND CC-BY-NC-SA-4.0
-website: https://github.com/Davidonchik/rustify
-source-code: https://github.com/Davidonchik/rustify
-issues: https://github.com/Davidonchik/rustify/issues
+website: https://github.com/execNakin/rusty
+source-code: https://github.com/execNakin/rusty
+issues: https://github.com/execNakin/rusty/issues
 platforms:
   amd64:
     build-on: [amd64]

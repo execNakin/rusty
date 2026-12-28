@@ -1,7 +1,7 @@
 #!/bin/bash
 # Installs the latest Rusty on a Mac, or updates it:
 #
-#   curl -fsSL https://raw.githubusercontent.com/Davidonchik/rustify/main/scripts/install-macos.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/execNakin/rusty/main/scripts/install-macos.sh | bash
 #
 # macOS asks about apps a browser has downloaded, and refuses those without a paid signature from Apple. What the
 # Terminal downloads it opens as it is. The archive is compared with SHA256SUMS.txt of the same release.
@@ -9,7 +9,7 @@ set -euo pipefail
 
 main() {
     [ "$(uname)" = Darwin ] || { echo "This is for macOS."; exit 1; }
-    local repo=https://github.com/Davidonchik/rustify latest version name folder=/Applications
+    local repo=https://github.com/execNakin/rusty latest version name folder=/Applications
     # Not local: the trap runs after the function.
     temp=$(mktemp -d)
     trap 'rm -rf "$temp"' EXIT

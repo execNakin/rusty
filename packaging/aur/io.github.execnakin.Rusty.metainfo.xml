@@ -25,11 +25,11 @@
     <binary>Rusty</binary>
     <binary>rusty-cli</binary>
   </provides>
-  <url type="homepage">https://github.com/Davidonchik/rustify</url>
-  <url type="bugtracker">https://github.com/Davidonchik/rustify/issues</url>
-  <url type="vcs-browser">https://github.com/Davidonchik/rustify</url>
-  <developer id="io.github.davidonchik">
-    <name>Davidonchik</name>
+  <url type="homepage">https://github.com/execNakin/rusty</url>
+  <url type="bugtracker">https://github.com/execNakin/rusty/issues</url>
+  <url type="vcs-browser">https://github.com/execNakin/rusty</url>
+  <developer id="io.github.execnakin">
+    <name>execNakin</name>
   </developer>
   <categories>
     <category>AudioVideo</category>
@@ -39,11 +39,11 @@
   <screenshots>
     <screenshot type="default">
       <caption>Home</caption>
-      <image type="source">https://raw.githubusercontent.com/Davidonchik/rustify/main/docs/screenshots/home.png</image>
+      <image type="source">https://raw.githubusercontent.com/execNakin/rusty/main/docs/screenshots/home.png</image>
     </screenshot>
     <screenshot>
       <caption>Equalizer and effects</caption>
-      <image type="source">https://raw.githubusercontent.com/Davidonchik/rustify/main/docs/screenshots/equalizer.png</image>
+      <image type="source">https://raw.githubusercontent.com/execNakin/rusty/main/docs/screenshots/equalizer.png</image>
     </screenshot>
   </screenshots>
   <releases>

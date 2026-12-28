@@ -33,7 +33,7 @@ FLATPAK_DIR = ROOT / "packaging" / "flatpak"
 LINUX_DIR = ROOT / "packaging" / "linux"
 SNAPCRAFT = ROOT / "snap" / "snapcraft.yaml"
 FLATPAK_MANIFEST = FLATPAK_DIR / f"{APP_ID}.yml"
-SOURCE_REPO = "https://github.com/Davidonchik/rustify"
+SOURCE_REPO = "https://github.com/execNakin/rusty"
 ZERO_SHA = "0" * 64
 
 

@@ -9,12 +9,12 @@ use crate::{css::CustomTheme, pages::TEXT};
 use rust_glass::context::HostCommand;
 use std::{io::Read, path::Path, rc::Rc, time::SystemTime};
 
-/// The branch that the Themes workflow fills: all shared themes in one file, and their pictures.
+/// The upstream theme catalog provides shared themes and their preview images.
 const BRANCH: &str = "https://raw.githubusercontent.com/Davidonchik/rustify/theme-gallery/";
 const GALLERY: &str = "themes.json";
 const AVATARS: &str = "https://avatars.githubusercontent.com/";
 /// Where GitHub lets anybody propose a new file.
-const SHARE: &str = "https://github.com/Davidonchik/rustify/new/main/themes";
+const SHARE: &str = "https://github.com/execNakin/rusty/new/main/themes";
 /// What people hand to an assistant that makes a theme or a color theme with them, for everyone.
 const GUIDE: &str = include_str!("../../../themes/AGENTS.md");
 /// The same for a change of their own.
