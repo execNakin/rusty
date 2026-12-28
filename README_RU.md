@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/rustify_logo.png" width="104" alt="Логотип Rustify">
+  <img src="assets/rusty_logo.png" width="104" alt="Логотип Rusty">
 </p>
 
-<h1 align="center">Rustify</h1>
+<h1 align="center">Rusty</h1>
 
 <p align="center">
   <a href="README.md">English</a>
@@ -20,7 +20,7 @@
   <img src="https://img.shields.io/badge/Rust-2021-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust 2021">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Davidonchik/rustify?style=flat-square" alt="Лицензия MIT"></a>
   <a href="https://buymeacoffee.com/Davidonchik"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=flat-square&amp;logo=buymeacoffee&amp;logoColor=black" alt="Buy Me a Coffee"></a>
-  <a href="https://t.me/rustify_official"><img src="https://img.shields.io/badge/Telegram-@rustify__official-26A5E4?style=flat-square&amp;logo=telegram&amp;logoColor=white" alt="Telegram: @rustify_official"></a>
+  <a href="https://t.me/rustify_official"><img src="https://img.shields.io/badge/Telegram-@rustify__official-26A5E4?style=flat-square&amp;logo=telegram&amp;logoColor=white" alt="Telegram: @rusty_official"></a>
 </p>
 
 <p align="center">
@@ -36,10 +36,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home.png" alt="Главный экран Rustify" width="100%">
+  <img src="docs/screenshots/home.png" alt="Главный экран Rusty" width="100%">
 </p>
 
-Rustify не связан со Spotify AB. Воспроизведение, вход, каталог, кэширование и обработка звука реализованы внутри этого проекта; приложению не нужен установленный официальный клиент Spotify.
+Rusty не связан со Spotify AB. Воспроизведение, вход, каталог, кэширование и обработка звука реализованы внутри этого проекта; приложению не нужен установленный официальный клиент Spotify.
 
 ## Скриншоты
 
@@ -68,7 +68,7 @@ Rustify не связан со Spotify AB. Воспроизведение, вх�
       <img src="docs/downloads/windows.svg" width="60" alt=""><br>
       <strong>Windows</strong><br>
       <sub>x64 · Установщик</sub><br><br>
-      <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/Rustify-0.2.1-windows-x86_64-Setup.exe"><img src="docs/downloads/download.svg" width="154" alt="Скачать Rustify для Windows"></a>
+      <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/Rustify-0.2.1-windows-x86_64-Setup.exe"><img src="docs/downloads/download.svg" width="154" alt="Скачать Rusty для Windows"></a>
       <br><br>
       <a href="#установка-в-windows">Как установить</a>
     </td>
@@ -77,7 +77,7 @@ Rustify не связан со Spotify AB. Воспроизведение, вх�
       <img src="docs/downloads/macos.svg" width="60" alt=""><br>
       <strong>macOS</strong><br>
       <sub>Apple silicon и Intel · 12+</sub><br><br>
-      <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/Rustify-0.2.1-macos-universal.dmg"><img src="docs/downloads/download.svg" width="154" alt="Скачать Rustify для macOS (DMG)"></a>
+      <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/Rustify-0.2.1-macos-universal.dmg"><img src="docs/downloads/download.svg" width="154" alt="Скачать Rusty для macOS (DMG)"></a>
       <br><br>
       <a href="MACOS.md#running-on-a-mac">Первый запуск</a>
     </td>
@@ -95,7 +95,7 @@ Rustify не связан со Spotify AB. Воспроизведение, вх�
 </table>
 
 <p align="center">
-  <a href="https://github.com/Davidonchik/rustify/releases/tag/v0.2.1">Rustify 0.2.1</a>
+  <a href="https://github.com/Davidonchik/rustify/releases/tag/v0.2.1">Rusty 0.2.1</a>
   &nbsp;·&nbsp; <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/Rustify-0.2.1-windows-x86_64.exe">Портативная версия для Windows</a>
   &nbsp;·&nbsp; <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/Rustify-0.2.1-macos-universal.zip">ZIP для macOS</a>
   &nbsp;·&nbsp; <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/rustify-0.2.1-linux-x86_64.tar.gz">tar.gz для Linux</a>
@@ -105,35 +105,35 @@ Rustify не связан со Spotify AB. Воспроизведение, вх�
 <details>
 <summary><strong>Команды терминала для Linux</strong> · Скачивание и установка по дистрибутивам</summary>
 
-Выберите один из блоков. Пакеты добавят Rustify в меню приложений. AppImage запускается из папки, в которую вы его сохранили.
+Выберите один из блоков. Пакеты добавят Rusty в меню приложений. AppImage запускается из папки, в которую вы его сохранили.
 
 **Ubuntu 24.04+ / Debian 13+**
 
 ```sh
 curl -fLO https://github.com/Davidonchik/rustify/releases/download/v0.2.1/rustify_0.2.1_amd64.deb &&
-sudo apt install ./rustify_0.2.1_amd64.deb
+sudo apt install ./rusty_0.2.1_amd64.deb
 ```
 
 **Fedora**
 
 ```sh
 curl -fLO https://github.com/Davidonchik/rustify/releases/download/v0.2.1/rustify-0.2.1-1.x86_64.rpm &&
-sudo dnf install ./rustify-0.2.1-1.x86_64.rpm
+sudo dnf install ./rusty-0.2.1-1.x86_64.rpm
 ```
 
 **Arch Linux / Manjaro**
 
 ```sh
 curl -fLO https://github.com/Davidonchik/rustify/releases/download/v0.2.1/rustify-0.2.1-1-x86_64.pkg.tar.zst &&
-sudo pacman -U ./rustify-0.2.1-1-x86_64.pkg.tar.zst
+sudo pacman -U ./rusty-0.2.1-1-x86_64.pkg.tar.zst
 ```
 
 **AppImage** · Права root не нужны
 
 ```sh
-curl -fLo Rustify.AppImage https://github.com/Davidonchik/rustify/releases/download/v0.2.1/Rustify-0.2.1-x86_64.AppImage &&
-chmod +x Rustify.AppImage &&
-./Rustify.AppImage
+curl -fLo Rusty.AppImage https://github.com/Davidonchik/rustify/releases/download/v0.2.1/Rustify-0.2.1-x86_64.AppImage &&
+chmod +x Rusty.AppImage &&
+./Rusty.AppImage
 ```
 
 Для установки только для текущего пользователя распакуйте архив Linux tar.gz и запустите `./install.sh` внутри распакованной папки. Зависимости времени выполнения и инструкции по сборке смотрите в [руководстве для Linux](LINUX.md).
@@ -143,29 +143,29 @@ chmod +x Rustify.AppImage &&
 
 ### NixOS / Nix (flake)
 
-Пользователи NixOS и Nix могут собрать или запустить Rustify напрямую из ветки `main` при включённых flakes:
+Пользователи NixOS и Nix могут собрать или запустить Rusty напрямую из ветки `main` при включённых flakes:
 
 ```sh
-nix run github:Davidonchik/rustify
+nix run github:Davidonchik/rusty
 ```
 
 Установить в свой профиль:
 
 ```sh
-nix profile install github:Davidonchik/rustify
+nix profile install github:Davidonchik/rusty
 ```
 
 Или добавить как flake input:
 
 ```nix
-inputs.rustify.url = "github:Davidonchik/rustify";
+inputs.rusty.url = "github:Davidonchik/rusty";
 # ...
-environment.systemPackages = [ inputs.rustify.packages.${pkgs.system}.default ];
+environment.systemPackages = [ inputs.rusty.packages.${pkgs.system}.default ];
 ```
 
 Пакеты `.deb`, `.rpm`, Arch, AppImage и `.tar.gz` остаются стандартными вариантами загрузки для остальных дистрибутивов Linux.
 
-Rustify также подготовлен для публикации в Linux-репозиториях и магазинах: AUR (`rustify`), Flatpak/Flathub (`io.github.davidonchik.Rustify`), Snap Store (`rustify`) и Nix/NixOS flake. Пакеты `.flatpak` и `.snap` прикладываются к релизам на GitHub; автоматическая публикация в AUR и Snap Store включается секретами `AUR_SSH_PRIVATE_KEY` и `SNAPCRAFT_STORE_CREDENTIALS`, а первичная отправка в Flathub выполняется вручную. Подробности, команды установки и настройка — в [LINUX.md](LINUX.md#package-repositories-and-stores).
+Rusty также подготовлен для публикации в Linux-репозиториях и магазинах: AUR (`rusty`), Flatpak/Flathub (`io.github.execnakin.Rusty`), Snap Store (`rusty`) и Nix/NixOS flake. Пакеты `.flatpak` и `.snap` прикладываются к релизам на GitHub; автоматическая публикация в AUR и Snap Store включается секретами `AUR_SSH_PRIVATE_KEY` и `SNAPCRAFT_STORE_CREDENTIALS`, а первичная отправка в Flathub выполняется вручную. Подробности, команды установки и настройка — в [LINUX.md](LINUX.md#package-repositories-and-stores).
 
 ## Возможности
 
@@ -181,34 +181,34 @@ Rustify также подготовлен для публикации в Linux-�
 - тексты песен из Spotify и LRCLIB с подсветкой по словам, по строкам или заливкой;
 - Canvas и Discord Rich Presence со встроенным приложением;
 - системные мультимедийные клавиши и управление с гарнитуры: SMTC в Windows, MPRIS2 в Linux, Now Playing в macOS;
-- свои сочетания клавиш в Rustify и в других окнах: включите **Настройки → Клавиатура → Горячие клавиши в других окнах**;
+- свои сочетания клавиш в Rusty и в других окнах: включите **Настройки → Клавиатура → Горячие клавиши в других окнах**;
 - Spotify DJ для подходящих аккаунтов Premium: откройте DJ рядом с ползунком громкости, затем введите запрос, выберите подсказку или позвольте DJ выбрать самому. Голосовые вставки DJ идут в обход музыкального эквалайзера. Используйте **Skip speech**, чтобы пропустить одну вставку, или **Auto-skip voice**, чтобы пропускать их все автоматически;
 - [Spotify Connect (бета)](#spotify-connect-бета) для двустороннего управления воспроизведением и переключения устройств;
 - автообновления из GitHub Releases в панели в стиле iOS: **Update Now / Not Now**, прогресс загрузки/пауза и проверка контрольной суммы SHA-256;
-- единственный запущенный экземпляр: повторный запуск Rustify выводит открытое окно на передний план, а переустановка автоматически закрывает его;
+- единственный запущенный экземпляр: повторный запуск Rusty выводит открытое окно на передний план, а переустановка автоматически закрывает его;
 - Windows: установщик для текущего пользователя и портативный `.exe`; Linux: `.deb`, `.rpm`, `.pkg.tar.zst`, AppImage, `.tar.gz`, Flatpak, Snap, AUR и NixOS/Nix flake; macOS: универсальные `.dmg` и `.zip`.
 
 ## Discord Rich Presence
 
-Откройте десктопное приложение Discord и включите **Settings → Discord Rich Presence → Share listening activity** в Rustify. Rustify использует собственное зарегистрированное приложение Discord (`1583970475883626640`) через [настольный RPC Discord](https://docs.discord.com/developers/discord-social-sdk/development-guides/setting-rich-presence#rich-presence-without-authentication). Токен бота или отдельный лаунчер не нужны.
+Откройте десктопное приложение Discord и включите **Settings → Discord Rich Presence → Share listening activity** в Rusty. Rusty использует собственное зарегистрированное приложение Discord (`1583970475883626640`) через [настольный RPC Discord](https://docs.discord.com/developers/discord-social-sdk/development-guides/setting-rich-presence#rich-presence-without-authentication). Токен бота или отдельный лаунчер не нужны.
 
-Активность показывает название трека, исполнителя и прогресс воспроизведения. Для публичных треков и эпизодов Spotify нажатие на название или обложку открывает их в Spotify. Кнопка **GitHub** открывает [репозиторий Rustify](https://github.com/Davidonchik/rustify). Discord показывает эту кнопку только другим пользователям. При паузе или остановке активность исчезает. Когда воспроизведение продолжается, она снова показывает текущую позицию в треке. Кто её видит, зависит от настроек Activity Privacy в Discord.
+Активность показывает название трека, исполнителя и прогресс воспроизведения. Для публичных треков и эпизодов Spotify нажатие на название или обложку открывает их в Spotify. Кнопка **GitHub** открывает [репозиторий Rusty](https://github.com/Davidonchik/rustify). Discord показывает эту кнопку только другим пользователям. При паузе или остановке активность исчезает. Когда воспроизведение продолжается, она снова показывает текущую позицию в треке. Кто её видит, зависит от настроек Activity Privacy в Discord.
 
 Настройка **Показывать в Discord как** определяет, чью активность показывает Discord:
 
-- **Rustify** (по умолчанию): активность, описанная выше. Spotify Connect при этом использует приватную сессию, поэтому рядом не появляется карточка самого Spotify.
-- **Spotify**: обычная активность Spotify, её же читают сервисы вроде Lanyard. Сам Rustify в Discord ничего не отправляет. Привяжите Spotify в Discord в разделе **Интеграции**, включите там показ в статусе и не выключайте Spotify Connect (бета) в Rustify.
+- **Rusty** (по умолчанию): активность, описанная выше. Spotify Connect при этом использует приватную сессию, поэтому рядом не появляется карточка самого Spotify.
+- **Spotify**: обычная активность Spotify, её же читают сервисы вроде Lanyard. Сам Rusty в Discord ничего не отправляет. Привяжите Spotify в Discord в разделе **Интеграции**, включите там показ в статусе и не выключайте Spotify Connect (бета) в Rusty.
 
 В обоих случаях прослушивания могут попадать в историю Spotify, Last.fm и Wrapped.
 
 ## Spotify Connect (бета)
 
-Войдите в один и тот же аккаунт Spotify на обоих устройствах и включите **Settings → Playback → Spotify Connect (beta)** в Rustify.
+Войдите в один и тот же аккаунт Spotify на обоих устройствах и включите **Settings → Playback → Spotify Connect (beta)** в Rusty.
 
-- Чтобы управлять Rustify с телефона, выберите **Rustify** в списке устройств Spotify.
-- Чтобы управлять другим устройством из Rustify, запустите воспроизведение на нём и используйте панель плеера Rustify.
+- Чтобы управлять Rusty с телефона, выберите **Rusty** в списке устройств Spotify.
+- Чтобы управлять другим устройством из Rusty, запустите воспроизведение на нём и используйте панель плеера Rusty.
 - Чтобы перенести воспроизведение, нажмите **Устройства** в панели плеера и выберите устройство.
-- Чтобы в Rustify играло одно, а в приложении Spotify другое, выключите **Синхронизацию** внизу той же панели. Это тот же переключатель, что и в настройках.
+- Чтобы в Rusty играло одно, а в приложении Spotify другое, выключите **Синхронизацию** внизу той же панели. Это тот же переключатель, что и в настройках.
 
 Удалённое управление громкостью зависит от устройства. Если ползунок неактивен, изменяйте громкость на устройстве, которое воспроизводит музыку.
 
@@ -220,21 +220,21 @@ Rustify также подготовлен для публикации в Linux-�
 - **No proxy** всегда подключается напрямую.
 - **HTTP**, **SOCKS4** и **SOCKS5** требуют хост и порт. Для HTTP и SOCKS5 можно указать имя пользователя и пароль. SOCKS5-прокси сам определяет адреса по именам, при SOCKS4 это делает ваша система.
 
-**Apply and reconnect** останавливает воспроизведение и текущие загрузки и заново подключается к Spotify. Выбор действует на всё, что загружает Rustify, включая Spotify Connect и обновления. Пароль хранится так же, как вход в аккаунт: в Windows и macOS зашифрован, в Linux лежит в файле, доступном только вам.
+**Apply and reconnect** останавливает воспроизведение и текущие загрузки и заново подключается к Spotify. Выбор действует на всё, что загружает Rusty, включая Spotify Connect и обновления. Пароль хранится так же, как вход в аккаунт: в Windows и macOS зашифрован, в Linux лежит в файле, доступном только вам.
 
 ## Установка в Windows
 
-Запустите портативный `.exe` напрямую или установите Rustify в свой аккаунт Windows через **Setup**.
+Запустите портативный `.exe` напрямую или установите Rusty в свой аккаунт Windows через **Setup**.
 
-Откройте **Setup** или выберите **Settings → Install Rustify** в портативной копии. Папка по умолчанию — `%LOCALAPPDATA%\Programs\Rustify`. Нажмите на индикатор свободного места, чтобы выбрать другой диск, или **Browse**, чтобы указать папку. Полоса показывает, сколько места занято. Setup добавляет ярлык в меню «Пуск» и по умолчанию ярлык на рабочем столе. После установки Rustify запускается автоматически. Скачанный установщик можно удалить.
+Откройте **Setup** или выберите **Settings → Install Rusty** в портативной копии. Папка по умолчанию — `%LOCALAPPDATA%\Programs\Rusty`. Нажмите на индикатор свободного места, чтобы выбрать другой диск, или **Browse**, чтобы указать папку. Полоса показывает, сколько места занято. Setup добавляет ярлык в меню «Пуск» и по умолчанию ярлык на рабочем столе. После установки Rusty запускается автоматически. Скачанный установщик можно удалить.
 
-Обновления заменяют `Rustify.exe` на месте и один раз показывают краткий список изменений на главной странице. Переустановка закрывает все открытые окна Rustify перед заменой приложения, а повторный запуск уже открытого Rustify выводит его окно на передний план. Чтобы удалить приложение, откройте **Settings → Apps → Installed apps** в Windows. Удаление сохраняет локальные данные и вход в аккаунт. Если нужно удалить и сохранённую сессию Rustify, сначала выйдите из аккаунта.
+Обновления заменяют `Rusty.exe` на месте и один раз показывают краткий список изменений на главной странице. Переустановка закрывает все открытые окна Rusty перед заменой приложения, а повторный запуск уже открытого Rusty выводит его окно на передний план. Чтобы удалить приложение, откройте **Settings → Apps → Installed apps** в Windows. Удаление сохраняет локальные данные и вход в аккаунт. Если нужно удалить и сохранённую сессию Rusty, сначала выйдите из аккаунта.
 
 ## Платформы
 
 | ОС | Сборка / запуск |
 | --- | --- |
-| Windows | `cargo build --locked --release --workspace`, затем запустите `target\release\Rustify.exe`. Команда `.\scripts\package-windows.ps1` создаёт оба файла для скачивания в `dist\windows`. |
+| Windows | `cargo build --locked --release --workspace`, затем запустите `target\release\Rusty.exe`. Команда `.\scripts\package-windows.ps1` создаёт оба файла для скачивания в `dist\windows`. |
 | Linux | Соберите из исходников командой `cargo build --release --workspace`; зависимости и инструкции — в [LINUX.md](LINUX.md) |
 | macOS | Workflow `.github/workflows/release.yml` собирает универсальные бандлы `.app`/`.dmg`/`.zip`; см. [MACOS.md](MACOS.md) |
 
@@ -253,31 +253,31 @@ cargo test --offline --workspace
 
 ## Поддержка
 
-Rustify — бесплатный независимый проект. Если он вам полезен, поддержите разработку на [Buy Me a Coffee](https://buymeacoffee.com/Davidonchik).
+Rusty — бесплатный независимый проект. Если он вам полезен, поддержите разработку на [Buy Me a Coffee](https://buymeacoffee.com/Davidonchik).
 
 ## Сообщество
 
-Обновления и обсуждение: [Telegram — @rustify_official](https://t.me/rustify_official).
+Обновления и обсуждение: [Telegram — @rusty_official](https://t.me/rustify_official).
 
 ## Данные и конфиденциальность
 
 Spotify Connect включён по умолчанию. Он регистрирует эту установку в Spotify и передаёт состояние воспроизведения: текущий трек Spotify, позицию, громкость и следующие треки. Локальные файлы исключены. Отключить его можно в **Settings → Playback** или под списком устройств.
 
-При включённом Connect Rustify также отправляет в Spotify сведения о завершённых прослушиваниях (недавно прослушанное / историю, сводки потоков и присутствие в listening-activity), чтобы разделы Recents, Last.fm и статистика совпадали с официальным клиентом. Он отправляет два события воспроизведения, а также обновления точки возобновления и присутствия за одно прослушивание, а не полный поток телеметрии десктопного клиента.
+При включённом Connect Rusty также отправляет в Spotify сведения о завершённых прослушиваниях (недавно прослушанное / историю, сводки потоков и присутствие в listening-activity), чтобы разделы Recents, Last.fm и статистика совпадали с официальным клиентом. Он отправляет два события воспроизведения, а также обновления точки возобновления и присутствия за одно прослушивание, а не полный поток телеметрии десктопного клиента.
 
-Для диагностики Rustify хранит локальный `connect.log` в папке данных. В нём записываются метки времени, события подключения и воспроизведения, коды статусов и задержки повторов. Файл сбрасывается при размере 64 KiB и не содержит токенов, ID устройств и сведений о треках.
+Для диагностики Rusty хранит локальный `connect.log` в папке данных. В нём записываются метки времени, события подключения и воспроизведения, коды статусов и задержки повторов. Файл сбрасывается при размере 64 KiB и не содержит токенов, ID устройств и сведений о треках.
 
 Токены и настройки хранятся локально:
 
-- Windows: `%LOCALAPPDATA%\rustify`
-- Linux: `~/.local/share/rustify` (`$XDG_DATA_HOME/rustify`)
-- macOS: `~/Library/Application Support/rustify`
+- Windows: `%LOCALAPPDATA%\rusty`
+- Linux: `~/.local/share/rusty` (`$XDG_DATA_HOME/rusty`)
+- macOS: `~/Library/Application Support/rusty`
 
 Токены, ключи и `session.json` никогда не коммитятся в репозиторий.
 
 ## Подпись кода
 
-Windows-сборки релизов собираются из этого публичного репозитория через GitHub Actions. Rustify подал заявку в SignPath Foundation на бесплатную подпись кода Windows-релизов: *Free code signing provided by SignPath.io, certificate by SignPath Foundation.* До одобрения заявки Windows-сборки публикуются без подписи. Политика подписи описана в [CODE_SIGNING.md](CODE_SIGNING.md).
+Windows-сборки релизов собираются из этого публичного репозитория через GitHub Actions. Rusty подал заявку в SignPath Foundation на бесплатную подпись кода Windows-релизов: *Free code signing provided by SignPath.io, certificate by SignPath Foundation.* До одобрения заявки Windows-сборки публикуются без подписи. Политика подписи описана в [CODE_SIGNING.md](CODE_SIGNING.md).
 
 ## Ограничения
 
@@ -288,4 +288,4 @@ Windows-сборки релизов собираются из этого пуб�
 
 ## Лицензия и сторонние ресурсы
 
-Код проекта распространяется по лицензии [MIT](LICENSE). Бинарник содержит clean-room PlayPlay-ресурсы из [SpotiRip-Lossless](https://github.com/mcbabel/SpotiRip-Lossless) под лицензией CC BY-NC-SA 4.0; подробности — в `crates/rustify-core/src/playplay/data/NOTICE.md`.
+Код проекта распространяется по лицензии [MIT](LICENSE). Бинарник содержит clean-room PlayPlay-ресурсы из [SpotiRip-Lossless](https://github.com/mcbabel/SpotiRip-Lossless) под лицензией CC BY-NC-SA 4.0; подробности — в `crates/rusty-core/src/playplay/data/NOTICE.md`.

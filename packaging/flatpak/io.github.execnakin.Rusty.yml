@@ -1,0 +1,45 @@
+app-id: io.github.execnakin.Rusty
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: Rusty
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --own-name=org.mpris.MediaPlayer2.rusty
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --filesystem=xdg-music:ro
+  - --filesystem=xdg-run/discord-ipc-0
+modules:
+  - name: rusty
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/rusty/cargo
+        CARGO_NET_OFFLINE: 'true'
+    build-commands:
+      - cargo --offline fetch --locked --manifest-path Cargo.toml --verbose
+      - cargo --offline build --locked --release --workspace --verbose
+      - install -Dm755 target/release/Rusty /app/bin/Rusty
+      - install -Dm755 target/release/rusty-cli /app/bin/rusty-cli
+      - install -Dm644 io.github.execnakin.Rusty.desktop /app/share/applications/io.github.execnakin.Rusty.desktop
+      - install -Dm644 io.github.execnakin.Rusty.metainfo.xml /app/share/metainfo/io.github.execnakin.Rusty.metainfo.xml
+      - install -Dm644 assets/rusty_logo_512.png /app/share/icons/hicolor/512x512/apps/io.github.execnakin.Rusty.png
+      - install -Dm644 LICENSE /app/share/licenses/io.github.execnakin.Rusty/LICENSE
+      - install -Dm644 crates/rusty-core/src/playplay/data/NOTICE.md /app/share/licenses/io.github.execnakin.Rusty/PLAYPLAY_NOTICE.md
+    sources:
+      - type: git
+        url: https://github.com/Davidonchik/rustify.git
+        tag: v0.2.1
+      - cargo-sources.json
+      - type: file
+        path: io.github.execnakin.Rusty.desktop
+      - type: file
+        path: io.github.execnakin.Rusty.metainfo.xml

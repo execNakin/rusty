@@ -1,6 +1,6 @@
-# How to change the look of Rustify for one person
+# How to change the look of Rusty for one person
 
-This guide is for an AI assistant that somebody asked to change how Rustify looks for them: another accent
+This guide is for an AI assistant that somebody asked to change how Rusty looks for them: another accent
 color, darker panels, rounder corners, larger covers, less blur. It is CSS, it lies over every theme, it stays
 on their computer, and nobody else gets it. No pull request.
 
@@ -47,7 +47,7 @@ button.primary { background-color: #ff7ab8; color: #160f22; }
 .glass { opacity: 0.22; backdrop-filter: blur(28px); }
 ```
 
-Rustify is not a web page. There is no layout, no font, no picture, no `url()` and no other selector:
+Rusty is not a web page. There is no layout, no font, no picture, no `url()` and no other selector:
 whatever is not named here has no effect. Text should stay easy to read on what lies behind it, at
 least 4.5:1, and the background dark, because lines and lights are drawn in white over it.
 

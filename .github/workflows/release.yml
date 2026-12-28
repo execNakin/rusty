@@ -39,7 +39,7 @@ jobs:
           else
             echo "prerelease=false" >> "$GITHUB_OUTPUT"
           fi
-          echo "Building Rustify $VERSION"
+          echo "Building Rusty $VERSION"
 
   windows:
     needs: version
@@ -88,7 +88,7 @@ jobs:
             dist/linux/*.pkg.tar.zst
             dist/linux/*.AppImage
             dist/linux/*.tar.gz
-            dist/linux/Rustify-*-linux-x86_64
+            dist/linux/Rusty-*-linux-x86_64
 
   # A release goes out without these when they fail.
   packages:
@@ -111,13 +111,13 @@ jobs:
           cargo build --locked --release --target x86_64-apple-darwin --workspace
           cargo build --locked --release --target aarch64-apple-darwin --workspace
           mkdir -p dist/mac
-          lipo -create -output dist/mac/Rustify \
-            target/x86_64-apple-darwin/release/Rustify \
-            target/aarch64-apple-darwin/release/Rustify
-          lipo -create -output dist/mac/rustify-cli \
-            target/x86_64-apple-darwin/release/rustify-cli \
-            target/aarch64-apple-darwin/release/rustify-cli
-          lipo -info dist/mac/Rustify
+          lipo -create -output dist/mac/Rusty \
+            target/x86_64-apple-darwin/release/Rusty \
+            target/aarch64-apple-darwin/release/Rusty
+          lipo -create -output dist/mac/rusty-cli \
+            target/x86_64-apple-darwin/release/rusty-cli \
+            target/aarch64-apple-darwin/release/rusty-cli
+          lipo -info dist/mac/Rusty
       - name: Package app
         env:
           LAYERED_ICON: required
@@ -126,13 +126,13 @@ jobs:
           "$RUNNER_TEMP/dmg/bin/pip" install -q --require-hashes -r scripts/dmg-requirements.txt
           export PATH="$RUNNER_TEMP/dmg/bin:$PATH"
           chmod +x scripts/package-macos.sh
-          ARCH=universal ./scripts/package-macos.sh dist/mac/Rustify dist/mac/rustify-cli
+          ARCH=universal ./scripts/package-macos.sh dist/mac/Rusty dist/mac/rusty-cli
       - uses: actions/upload-artifact@v4
         with:
           name: macos
           path: |
-            dist/macos/Rustify-*.dmg
-            dist/macos/Rustify-*.zip
+            dist/macos/Rusty-*.dmg
+            dist/macos/Rusty-*.zip
 
   release:
     needs: [version, windows, linux, macos, packages]
@@ -156,7 +156,7 @@ jobs:
           cp release-assets/linux/*.pkg.tar.zst release-final/
           cp release-assets/linux/*.AppImage release-final/
           cp release-assets/linux/*.tar.gz release-final/
-          cp release-assets/linux/Rustify-*-linux-x86_64 release-final/
+          cp release-assets/linux/Rusty-*-linux-x86_64 release-final/
           cp release-assets/macos/*.dmg release-final/
           cp release-assets/macos/*.zip release-final/
           shopt -s nullglob
@@ -178,13 +178,13 @@ jobs:
           fi
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
-              --title "Rustify ${VERSION}" --notes-file RELEASE_NOTES.md "${FLAGS[@]}"
+              --title "Rusty ${VERSION}" --notes-file RELEASE_NOTES.md "${FLAGS[@]}"
             gh release upload "$TAG" release-final/* --clobber --repo "$GITHUB_REPOSITORY"
           else
             gh release create "$TAG" release-final/* \
               --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" \
-              --title "Rustify ${VERSION}" \
+              --title "Rusty ${VERSION}" \
               --notes-file RELEASE_NOTES.md \
               "${FLAGS[@]}"
           fi
@@ -220,7 +220,7 @@ jobs:
       - uses: snapcore/action-publish@v1
         if: ${{ env.SNAPCRAFT_STORE_CREDENTIALS != '' }}
         with:
-          snap: rustify_${{ needs.version.outputs.version }}_amd64.snap
+          snap: rusty_${{ needs.version.outputs.version }}_amd64.snap
           release: stable
 
   aur:
@@ -247,9 +247,9 @@ jobs:
           VERSION: ${{ needs.version.outputs.version }}
         run: |
           curl -fsSL --retry 3 --retry-delay 5 \
-            -o "$RUNNER_TEMP/rustify-${VERSION}.tar.gz" \
+            -o "$RUNNER_TEMP/rusty-${VERSION}.tar.gz" \
             "https://github.com/${GITHUB_REPOSITORY}/archive/refs/tags/v${VERSION}.tar.gz"
-          SOURCE_SHA="$(sha256sum "$RUNNER_TEMP/rustify-${VERSION}.tar.gz" | cut -d' ' -f1)"
+          SOURCE_SHA="$(sha256sum "$RUNNER_TEMP/rusty-${VERSION}.tar.gz" | cut -d' ' -f1)"
           python3 scripts/update-linux-packaging.py \
             --version "$VERSION" \
             --date "$(date -u +%F)" \
@@ -266,21 +266,21 @@ jobs:
           chmod 600 ~/.ssh/aur
           ssh-keyscan -H aur.archlinux.org >> ~/.ssh/known_hosts
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/aur -o IdentitiesOnly=yes"
-          AUR_REPO="$RUNNER_TEMP/aur-rustify"
-          if ! git clone ssh://aur@aur.archlinux.org/rustify.git "$AUR_REPO"; then
+          AUR_REPO="$RUNNER_TEMP/aur-rusty"
+          if ! git clone ssh://aur@aur.archlinux.org/rusty.git "$AUR_REPO"; then
             rm -rf "$AUR_REPO"
             mkdir -p "$AUR_REPO"
             git -C "$AUR_REPO" init -b master
-            git -C "$AUR_REPO" remote add origin ssh://aur@aur.archlinux.org/rustify.git
+            git -C "$AUR_REPO" remote add origin ssh://aur@aur.archlinux.org/rusty.git
           fi
           cp packaging/aur/PKGBUILD packaging/aur/.SRCINFO \
-            packaging/aur/io.github.davidonchik.Rustify.desktop \
-            packaging/aur/io.github.davidonchik.Rustify.metainfo.xml "$AUR_REPO/"
-          git -C "$AUR_REPO" config user.name "${AUR_GIT_NAME:-Rustify Release Bot}"
+            packaging/aur/io.github.execnakin.Rusty.desktop \
+            packaging/aur/io.github.execnakin.Rusty.metainfo.xml "$AUR_REPO/"
+          git -C "$AUR_REPO" config user.name "${AUR_GIT_NAME:-Rusty Release Bot}"
           git -C "$AUR_REPO" config user.email "${AUR_GIT_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}"
           git -C "$AUR_REPO" add PKGBUILD .SRCINFO \
-            io.github.davidonchik.Rustify.desktop \
-            io.github.davidonchik.Rustify.metainfo.xml
+            io.github.execnakin.Rusty.desktop \
+            io.github.execnakin.Rusty.metainfo.xml
           if git -C "$AUR_REPO" diff --cached --quiet; then
             echo "AUR package is already up to date."
           else

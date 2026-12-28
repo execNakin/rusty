@@ -1,5 +1,5 @@
 {
-  description = "Rustify — independent native Spotify client";
+  description = "Rusty — independent native Spotify client";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -10,7 +10,7 @@
       pkgsFor = system: nixpkgs.legacyPackages.${system};
       version = (builtins.fromTOML (builtins.readFile ./Cargo.toml)).workspace.package.version;
 
-      rustifyFor = system:
+      rustyFor = system:
         let
           pkgs = pkgsFor system;
           inherit (pkgs) lib;
@@ -33,7 +33,7 @@
           ];
         in
         pkgs.rustPlatform.buildRustPackage {
-          pname = "rustify";
+          pname = "rusty";
           inherit version;
           src = self;
 
@@ -41,7 +41,7 @@
           cargoBuildFlags = [ "--workspace" ];
           doCheck = false;
           # The build has no repository to ask.
-          env.RUSTIFY_COMMIT = self.shortRev or self.dirtyShortRev or "";
+          env.RUSTY_COMMIT = self.shortRev or self.dirtyShortRev or "";
 
           nativeBuildInputs = with pkgs; [
             pkg-config
@@ -62,14 +62,14 @@
           ];
 
           postInstall = ''
-            install -Dm644 assets/rustify_logo.png \
-              $out/share/icons/hicolor/512x512/apps/io.github.davidonchik.Rustify.png
-            install -Dm644 packaging/linux/io.github.davidonchik.Rustify.desktop \
-              $out/share/applications/io.github.davidonchik.Rustify.desktop
-            install -Dm644 packaging/linux/io.github.davidonchik.Rustify.metainfo.xml \
-              $out/share/metainfo/io.github.davidonchik.Rustify.metainfo.xml
+            install -Dm644 assets/rusty_logo.png \
+              $out/share/icons/hicolor/512x512/apps/io.github.execnakin.Rusty.png
+            install -Dm644 packaging/linux/io.github.execnakin.Rusty.desktop \
+              $out/share/applications/io.github.execnakin.Rusty.desktop
+            install -Dm644 packaging/linux/io.github.execnakin.Rusty.metainfo.xml \
+              $out/share/metainfo/io.github.execnakin.Rusty.metainfo.xml
 
-            wrapProgram $out/bin/Rustify \
+            wrapProgram $out/bin/Rusty \
               --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs}
           '';
 
@@ -78,39 +78,39 @@
             homepage = "https://github.com/Davidonchik/rustify";
             license = with licenses; [ mit cc-by-nc-sa-40 ];
             platforms = platforms.linux;
-            mainProgram = "Rustify";
+            mainProgram = "Rusty";
           };
         };
     in
     {
       packages = forAllSystems (system:
-        let rustify = rustifyFor system;
+        let rusty = rustyFor system;
         in {
-          default = rustify;
-          inherit rustify;
+          default = rusty;
+          inherit rusty;
         });
 
       apps = forAllSystems (system:
-        let rustify = rustifyFor system;
+        let rusty = rustyFor system;
         in {
           default = {
             type = "app";
-            program = "${rustify}/bin/Rustify";
+            program = "${rusty}/bin/Rusty";
           };
         });
 
       devShells = forAllSystems (system:
         let
           pkgs = pkgsFor system;
-          rustify = rustifyFor system;
+          rusty = rustyFor system;
         in {
           default = pkgs.mkShell {
-            inputsFrom = [ rustify ];
+            inputsFrom = [ rusty ];
           };
         });
 
       overlays.default = final: prev: {
-        rustify = rustifyFor final.stdenv.hostPlatform.system;
+        rusty = rustyFor final.stdenv.hostPlatform.system;
       };
     };
 }

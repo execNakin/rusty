@@ -2,7 +2,7 @@
 
 | | What it is | Who gets it |
 | --- | --- | --- |
-| **A theme** | A whole look, like Spotify, Liquid Glass and Apple Music. Written in Rust, a part of the app | Everyone, with the next version of Rustify |
+| **A theme** | A whole look, like Spotify, Liquid Glass and Apple Music. Written in Rust, a part of the app | Everyone, with the next version of Rusty |
 | **A color theme** | One CSS file in this folder that only names colors. It changes the colors of the theme it is used with; every theme keeps the one chosen for it. | Everyone, in the gallery of the app |
 | **A change for yourself** | The settings of the theme in use, and Custom CSS over every theme | Only you |
 
@@ -21,7 +21,7 @@ are not the themes themselves. They say who made them and what their sizes are.
 
 ## Suggest a color theme
 
-**With an AI assistant.** Open **Themes** in Rustify, press **Copy guide for an AI** under **Suggest a
+**With an AI assistant.** Open **Themes** in Rusty, press **Copy guide for an AI** under **Suggest a
 theme**, and paste it into the assistant you use. It asks what you would like, writes the file, tries it
 with you and opens the pull request. The guide is [AGENTS.md](AGENTS.md), and an assistant that can read
 links only needs its address.
@@ -54,7 +54,7 @@ To change yours later, raise its `@version` in the same way. People who have it 
 ## How it works
 
 The app reads one file, `themes.json` on the `theme-gallery` branch, and loads the pictures next to it. The
-**Themes** workflow builds both from this folder: it starts Rustify with an invented library, puts on one
+**Themes** workflow builds both from this folder: it starts Rusty with an invented library, puts on one
 theme after the other and takes pictures of a playlist, Home, an artist and the lyrics. The dates come from
 the history of the file.
 

@@ -3173,7 +3173,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "rustify"
+name = "rusty"
 version = "0.2.1"
 dependencies = [
  "base64 0.22.1",
@@ -3192,8 +3192,8 @@ dependencies = [
  "ring",
  "rust-glass",
  "rust_h264",
- "rustify-core",
- "rustify-player",
+ "rusty-core",
+ "rusty-player",
  "serde",
  "serde_json",
  "tokio",
@@ -3207,7 +3207,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "rustify-audio"
+name = "rusty-audio"
 version = "0.2.1"
 dependencies = [
  "claxon",
@@ -3221,19 +3221,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "rustify-cli"
+name = "rusty-cli"
 version = "0.2.1"
 dependencies = [
- "rustify-audio",
- "rustify-core",
- "rustify-player",
- "rustify-proto",
+ "rusty-audio",
+ "rusty-core",
+ "rusty-player",
+ "rusty-proto",
  "serde_json",
  "tokio",
 ]
 
 [[package]]
-name = "rustify-core"
+name = "rusty-core"
 version = "0.2.1"
 dependencies = [
  "base64 0.22.1",
@@ -3241,8 +3241,8 @@ dependencies = [
  "quick-xml",
  "reqwest",
  "ring",
- "rustify-audio",
- "rustify-proto",
+ "rusty-audio",
+ "rusty-proto",
  "security-framework",
  "serde",
  "serde_json",
@@ -3253,18 +3253,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "rustify-player"
+name = "rusty-player"
 version = "0.2.1"
 dependencies = [
- "rustify-audio",
- "rustify-core",
+ "rusty-audio",
+ "rusty-core",
  "serde",
  "serde_json",
  "tokio",
 ]
 
 [[package]]
-name = "rustify-proto"
+name = "rusty-proto"
 version = "0.2.1"
 dependencies = [
  "serde",

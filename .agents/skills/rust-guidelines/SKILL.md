@@ -1,6 +1,6 @@
 ---
 name: rust-guidelines
-description: Microsoft Pragmatic Rust Guidelines (M-* rules on correctness, panics, unsafe, errors, API/library UX, performance, docs, testing). Apply when writing, editing, reviewing, or refactoring Rust code in this workspace (crates/rustify-*, vendor/rust-glass, Cargo.toml). Triggers on Rust work, new modules/types/traits, error handling design, async/tokio hot paths, clippy/lint questions.
+description: Microsoft Pragmatic Rust Guidelines (M-* rules on correctness, panics, unsafe, errors, API/library UX, performance, docs, testing). Apply when writing, editing, reviewing, or refactoring Rust code in this workspace (crates/rusty-*, vendor/rust-glass, Cargo.toml). Triggers on Rust work, new modules/types/traits, error handling design, async/tokio hot paths, clippy/lint questions.
 metadata:
   author: Microsoft Corporation
   license: MIT
@@ -24,18 +24,18 @@ full text (rationale, examples, exceptions) in the reference file listed below.
 
 Where these guidelines conflict with this repo's rules, the repo wins:
 
-- **Workspace layout:** crates are flat under `crates/rustify-*` (`rustify-proto`,
-  `rustify-core`, `rustify-audio`, `rustify-player`, `rustify-cli`, `rustify`), not
+- **Workspace layout:** crates are flat under `crates/rusty-*` (`rusty-proto`,
+  `rusty-core`, `rusty-audio`, `rusty-player`, `rusty-cli`, `rusty`), not
   `apps/`/`libs/`. `vendor/rust-glass` is a vendored workspace dependency; shared
   settings/versions live in the root `Cargo.toml`.
 - **Offline builds:** use `cargo build --release --offline --workspace` and
   `cargo test --offline --workspace`. Dependencies are locked/vendored, so avoid adding
   crates casually and keep `.github/workflows/test.yml` passing on Linux, Windows and macOS.
-- **Crate boundaries:** `crates/rustify/src` is UI/controller code. The single audio engine
-  is `rustify_player::Player`; catalog/auth/`SpClient`/lyrics/DJ live in `rustify-core`;
-  decoding/cpal/EQ live in `rustify-audio`; GraphQL/protobuf protocol definitions live in
-  `rustify-proto`. Do not replace decoders with ffmpeg/external processes.
-- **UI, languages, tests, pull requests:** the [rustify skill](../rustify/SKILL.md) has the
+- **Crate boundaries:** `crates/rusty/src` is UI/controller code. The single audio engine
+  is `rusty_player::Player`; catalog/auth/`SpClient`/lyrics/DJ live in `rusty-core`;
+  decoding/cpal/EQ live in `rusty-audio`; GraphQL/protobuf protocol definitions live in
+  `rusty-proto`. Do not replace decoders with ffmpeg/external processes.
+- **UI, languages, tests, pull requests:** the [rusty skill](../rusty/SKILL.md) has the
   rules. They win over the ones here.
 - **Platform code:** Windows-specific code is gated with `#[cfg(windows)]`; macOS/Linux
   branches must keep compiling. Canvas/video decode is platform-gated.
@@ -107,7 +107,7 @@ Docs (`references/docs.md`)
 | File | Read when | Guidelines |
 | --- | --- | --- |
 | `references/ai.md` | designing APIs/tests agents will work with, any new module | M-DESIGN-FOR-AI, M-NO-META-DESIGN-DOCUMENTATION, M-RUST-SHAPED, M-SINGLE-ITEM-PATH, M-TAUTOLOGICAL-TESTS |
-| `references/apps.md` | binary crates (`crates/rustify`, `crates/rustify-cli`) | M-APP-ERROR, M-MIMALLOC-APPS, M-TARGET-CPU |
+| `references/apps.md` | binary crates (`crates/rusty`, `crates/rusty-cli`) | M-APP-ERROR, M-MIMALLOC-APPS, M-TARGET-CPU |
 | `references/correctness.md` | panics, error vs bug, unsafe/soundness | M-PANIC-CONTINUATION, M-PANIC-IS-STOP, M-PANIC-MESSAGE, M-PANIC-ON-BUG, M-UNSAFE-IMPLIES-UB, M-UNSAFE, M-UNSOUND |
 | `references/docs.md` | writing doc comments / module docs | M-CANONICAL-DOCS, M-DOC-INLINE, M-FIRST-DOC-SENTENCE, M-MODULE-DOCS |
 | `references/ffi.md` | FFI / C bindings (rare here) | M-FFI-NAMING, M-FFI-TRANSLATES, M-ISOLATE-DLL-STATE |

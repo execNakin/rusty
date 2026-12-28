@@ -2,7 +2,7 @@
 
     python scripts/app-icons.py
 
-Needs Pillow. The pictures come from assets/macos/Rustify.icon, drawn by Icon Composer without margins.
+Needs Pillow. The pictures come from assets/macos/Rusty.icon, drawn by Icon Composer without margins.
 Below 48 pixels glass turns to mud, so these sizes are drawn here: a plain body and bars on whole pixels.
 """
 import io
@@ -74,7 +74,7 @@ def small(n, look):
 def png(image):
     # By this the app knows its own files in the folders of a Linux desktop.
     note = PngInfo()
-    note.add_text("Software", "Rustify icon")
+    note.add_text("Software", "Rusty icon")
     out = io.BytesIO()
     image.save(out, "PNG", optimize=True, pnginfo=note)
     return out.getvalue()
@@ -93,8 +93,8 @@ def ico(images):
 for look in LOOKS:
     # The usual one is where the packages take it from.
     usual = look == "glass"
-    large = Image.open(ASSETS / ("rustify_logo_512.png" if usual else f"icons/{look}.png")).convert("RGBA")
+    large = Image.open(ASSETS / ("rusty_logo_512.png" if usual else f"icons/{look}.png")).convert("RGBA")
     sizes = [small(n, look) for n in SMALL] + [large.resize((n, n), Image.LANCZOS) for n in LARGE]
-    path = ASSETS / ("rustify.ico" if usual else f"icons/{look}.ico")
+    path = ASSETS / ("rusty.ico" if usual else f"icons/{look}.ico")
     path.write_bytes(ico(sizes))
     print(path.name, path.stat().st_size)

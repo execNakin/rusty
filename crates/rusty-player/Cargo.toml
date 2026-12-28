@@ -1,0 +1,19 @@
+[package]
+name = "rusty-player"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+lab = ["rusty-audio/lab"]
+
+[dependencies]
+rusty-core = { path = "../rusty-core" }
+rusty-audio = { path = "../rusty-audio" }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+# Its silent output, so tests of the whole player are not heard.
+rusty-audio = { path = "../rusty-audio", features = ["lab"] }

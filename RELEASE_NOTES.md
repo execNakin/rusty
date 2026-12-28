@@ -1,13 +1,13 @@
-# Rustify 0.2.1
+# Rusty 0.2.1
 
 The first stable version since 0.1.8. It has everything from 0.2.0-alpha.1 and what was added and fixed after it. There is no 0.2.0.
 
 ## What’s new
 
-- **Two looks and a gallery of themes:** choose between Spotify and Liquid Glass, and put on themes and color themes that people share. New ones arrive in the gallery without an update of Rustify. You can also make your own in the app and see every change at once.
+- **Two looks and a gallery of themes:** choose between Spotify and Liquid Glass, and put on themes and color themes that people share. New ones arrive in the gallery without an update of Rusty. You can also make your own in the app and see every change at once.
 - **Mix and songs in another key:** songs of a playlist blend into each other on the beat, with an editor for every transition, and go on into the songs autoplay adds. Any song can play up to 12 semitones higher or lower at the same tempo.
-- **Downloads, lyrics and devices:** keep playlists and albums for offline, and follow the lyrics word by word. Give your devices names, or turn off “Sync with Connect” under Devices to play something else in Rustify than in the Spotify app.
-- **39 languages:** English, Russian, Polish, German and Spanish have company now, from Portuguese for Brazil and for Portugal to Japanese, Turkish, Ukrainian, Arabic and Hindi. Rustify starts in the language of your system, and Settings has the whole list.
+- **Downloads, lyrics and devices:** keep playlists and albums for offline, and follow the lyrics word by word. Give your devices names, or turn off “Sync with Connect” under Devices to play something else in Rusty than in the Spotify app.
+- **39 languages:** English, Russian, Polish, German and Spanish have company now, from Portuguese for Brazil and for Portugal to Japanese, Turkish, Ukrainian, Arabic and Hindi. Rusty starts in the language of your system, and Settings has the whole list.
 
 ## Interface
 
@@ -44,7 +44,7 @@ The first stable version since 0.1.8. It has everything from 0.2.0-alpha.1 and w
 - **Windows:** buttons on the taskbar preview, covers in the media controls, full screen over the taskbar, and a proxy setting that also works on the other systems.
 - **macOS:** covers in Now Playing, a clear title bar, and the sign-in kept in the Keychain.
 - **Linux:** sound through PipeWire and PulseAudio, volume over MPRIS2, the clipboard on Wayland, and Flatpak and Snap packages.
-- Discord can show either Rustify or your usual Spotify activity.
+- Discord can show either Rusty or your usual Spotify activity.
 - Setup, updates, the tray and local files got many fixes from several rounds of testing.
 
 ## Thanks
@@ -59,10 +59,10 @@ Choose **Update Now** when prompted or open **Settings → Check for updates**. 
 
 | Platform | Files |
 | --- | --- |
-| Windows x64 | `Rustify-0.2.1-windows-x86_64-Setup.exe` (installer) or `Rustify-0.2.1-windows-x86_64.exe` (portable) |
-| macOS 12+ (Apple Silicon and Intel) | `Rustify-0.2.1-macos-universal.dmg` or `.zip` |
+| Windows x64 | `Rusty-0.2.1-windows-x86_64-Setup.exe` (installer) or `Rusty-0.2.1-windows-x86_64.exe` (portable) |
+| macOS 12+ (Apple Silicon and Intel) | `Rusty-0.2.1-macos-universal.dmg` or `.zip` |
 | Linux x86_64 (glibc 2.39+) | `.deb`, `.rpm`, Arch `.pkg.tar.zst`, AppImage, Flatpak, Snap, `.tar.gz`, or the standalone binary |
-| NixOS / Nix | `nix run github:Davidonchik/rustify` or `nix profile install github:Davidonchik/rustify` |
+| NixOS / Nix | `nix run github:Davidonchik/rusty` or `nix profile install github:Davidonchik/rusty` |
 
 The macOS app is ad-hoc signed. See the [macOS guide](https://github.com/Davidonchik/rustify/blob/v0.2.1/MACOS.md#running-on-a-mac) for first-launch instructions.
 

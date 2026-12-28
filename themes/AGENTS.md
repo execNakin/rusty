@@ -1,12 +1,12 @@
-# How to make a theme for Rustify
+# How to make a theme for Rusty
 
 This guide is for an AI assistant that somebody asked for a theme, and for people who write one
-themselves. Rustify is a desktop app that plays Spotify, written in Rust. Three things are easily mixed up,
+themselves. Rusty is a desktop app that plays Spotify, written in Rust. Three things are easily mixed up,
 so find out first which one it is:
 
 | | What it is | Who gets it |
 | --- | --- | --- |
-| **A theme** | A whole look, like Spotify, Liquid Glass and Apple Music: where things are, how they are drawn and how they move. It is **written in Rust** and becomes part of the app. | Everyone, with the next version of Rustify, once its pull request is merged. [Part one](#part-one-a-theme) |
+| **A theme** | A whole look, like Spotify, Liquid Glass and Apple Music: where things are, how they are drawn and how they move. It is **written in Rust** and becomes part of the app. | Everyone, with the next version of Rusty, once its pull request is merged. [Part one](#part-one-a-theme) |
 | **A color theme** | One CSS file that only names colors. Each theme keeps the color theme chosen for it. | Everyone, in the gallery, once its pull request is merged. [Part two](#part-two-a-color-theme) |
 | **A change for oneself** | The settings of the theme in use, under **Themes > Appearance**, such as other corners and sizes. Or Custom CSS, which lies over every theme. | Only the person who made it. No pull request. [CUSTOM_CSS.md](https://github.com/Davidonchik/rustify/blob/main/themes/CUSTOM_CSS.md) |
 
@@ -34,14 +34,14 @@ Do not start with ideas of your own. Ask this in one message, and leave out what
 
 If they say "surprise me", decide yourself and tell them the idea in one sentence before you write.
 
-Never ask for a password, a token or a code, and do not open the files Rustify keeps on their computer,
+Never ask for a password, a token or a code, and do not open the files Rusty keeps on their computer,
 except for the themes folder. They hold the account.
 
 ## Part one: a theme
 
 ### Before you write
 
-Read the [Rustify skill](https://github.com/Davidonchik/rustify/blob/main/.agents/skills/rustify/SKILL.md):
+Read the [Rusty skill](https://github.com/Davidonchik/rustify/blob/main/.agents/skills/rustify/SKILL.md):
 it has the map of the code, how to build and test it, and the rules every change follows. Then look at how
 the three themes are made. `shell.rs`, `library.rs`, `pages.rs`, `playback.rs` and `stage.rs` draw Liquid
 Glass, `spotify.rs`, `sidebar.rs` and `toolbar.rs` what is different in Spotify, and `apple.rs` what is
@@ -54,7 +54,7 @@ You need Rust, a computer that can run the app, and a way to look at its window.
 
 ### Where a theme is in the code
 
-In the code a theme is a `Skin`. All paths are in `crates/rustify/src`, unless they say something else.
+In the code a theme is a `Skin`. All paths are in `crates/rusty/src`, unless they say something else.
 
 | Place | What goes there |
 | --- | --- |
@@ -137,7 +137,7 @@ let haze = self.extra.theme_number("haze") / 100.;
   is shown with the name of its author.
 
 Ask the person before you publish anything in their name. A theme comes to everybody with the next version
-of Rustify, not on the day it is merged.
+of Rusty, not on the day it is merged.
 
 ## Part two: a color theme
 
@@ -146,7 +146,7 @@ of Rustify, not on the day it is merged.
 | What | Why | Without it |
 | --- | --- | --- |
 | The themes folder on their computer | To save the file. It is `themes` in the folder that **Open folder** on the Themes page shows | Answer with the whole file in one code block. They save it as `name.css` and drop it on the window |
-| Rustify, open and signed in, with a song on | To see the colors on real pages | Ask them to open it |
+| Rusty, open and signed in, with a song on | To see the colors on real pages | Ask them to open it |
 | A look at its window, by screenshots or control of the computer | To judge the result | Ask them for screenshots of the pages below |
 | GitHub, by `gh` or a browser they are signed in to | To propose it | They press **Suggest for everyone** on the page of the color theme, which opens GitHub with the file filled in |
 
@@ -155,7 +155,7 @@ new one needs a name of its own and should not look like one of them.
 
 ### Write it, and look at it
 
-It is one CSS file with a comment in front and variables in `:root`. Rustify does not draw a web page:
+It is one CSS file with a comment in front and variables in `:root`. Rusty does not draw a web page:
 there are no elements to select, no layout, no fonts, no images, no `url()`, no `@import`, no scripts.
 
 ```css
@@ -281,14 +281,14 @@ And some advice:
 Ask them before you publish anything in their name. Then open **one pull request with one file**:
 
 ```sh
-gh repo fork Davidonchik/rustify --clone
-cd rustify
+gh repo fork Davidonchik/rusty --clone
+cd rusty
 git switch -c color-theme/neon-rain
 cp /path/to/themes/neon-rain.css themes/
 git add themes/neon-rain.css
 git commit -m "Color theme: Neon Rain"
 git push -u origin color-theme/neon-rain
-gh pr create --repo Davidonchik/rustify --title "Color theme: Neon Rain" --body-file description.md
+gh pr create --repo Davidonchik/rusty --title "Color theme: Neon Rain" --body-file description.md
 ```
 
 - **Title**: `Color theme: Neon Rain`. For a change to one that is there already, with the new version:
@@ -297,7 +297,7 @@ gh pr create --repo Davidonchik/rustify --title "Color theme: Neon Rain" --body-
   if it is a palette of somebody else, and that an assistant wrote it, if one did. For a change, what is
   different and why.
 - Nothing else belongs into the pull request: no pictures and no changes to the app.
-- With Rust installed, `cargo test -p rustify themes` runs the same checks as GitHub.
+- With Rust installed, `cargo test -p rusty themes` runs the same checks as GitHub.
 
 Give them the link to the pull request. If a check fails there, its message names the line that is wrong:
 correct the file and push again. Once it is merged, it is in the gallery within about half an hour.

@@ -1,0 +1,17 @@
+[package]
+name = "rusty-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rusty-cli"
+path = "src/main.rs"
+
+[dependencies]
+rusty-core = { path = "../rusty-core" }
+rusty-proto = { path = "../rusty-proto" }
+rusty-audio = { path = "../rusty-audio" }
+rusty-player = { path = "../rusty-player" }
+serde_json.workspace = true
+tokio.workspace = true

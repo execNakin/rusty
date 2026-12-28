@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installs the latest Rustify on a Mac, or updates it:
+# Installs the latest Rusty on a Mac, or updates it:
 #
 #   curl -fsSL https://raw.githubusercontent.com/Davidonchik/rustify/main/scripts/install-macos.sh | bash
 #
@@ -16,22 +16,22 @@ main() {
 
     latest=$(curl -fsSL -o /dev/null -w '%{url_effective}' "$repo/releases/latest")
     version=${latest##*/v}
-    name=Rustify-$version-macos-universal.zip
-    echo "Downloading Rustify $version"
+    name=Rusty-$version-macos-universal.zip
+    echo "Downloading Rusty $version"
     curl -fL --progress-bar -o "$temp/$name" "$repo/releases/download/v$version/$name"
     curl -fsSL -o "$temp/SHA256SUMS.txt" "$repo/releases/download/v$version/SHA256SUMS.txt"
     (cd "$temp" && grep -F " $name" SHA256SUMS.txt | shasum -a 256 -c - >/dev/null) || { echo "The download is damaged. Please try again."; exit 1; }
     ditto -x -k "$temp/$name" "$temp/app"
 
     [ -w "$folder" ] || { folder=$HOME/Applications; mkdir -p "$folder"; }
-    if pgrep -xq Rustify; then
-        osascript -e 'tell application id "com.rustify.Rustify" to quit' >/dev/null 2>&1 || true
-        for _ in {1..20}; do pgrep -xq Rustify || break; sleep 0.5; done
+    if pgrep -xq Rusty; then
+        osascript -e 'tell application id "com.rusty.Rusty" to quit' >/dev/null 2>&1 || true
+        for _ in {1..20}; do pgrep -xq Rusty || break; sleep 0.5; done
     fi
-    rm -rf "$folder/Rustify.app"
-    ditto "$temp/app/Rustify.app" "$folder/Rustify.app"
-    echo "Rustify $version is in $folder"
-    open "$folder/Rustify.app"
+    rm -rf "$folder/Rusty.app"
+    ditto "$temp/app/Rusty.app" "$folder/Rusty.app"
+    echo "Rusty $version is in $folder"
+    open "$folder/Rusty.app"
 }
 
 # At the end, so that half a script does nothing.

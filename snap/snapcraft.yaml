@@ -1,10 +1,10 @@
-name: rustify
-title: Rustify
+name: rusty
+title: Rusty
 base: core24
 version: '0.2.1'
 summary: Independent Spotify client with Liquid Glass UI
 description: |
-  Rustify is an independent native Spotify client written in Rust with its
+  Rusty is an independent native Spotify client written in Rust with its
   own playback engine, catalog, and Liquid Glass interface.
 
   It supports browsing, search, library, playlists, queue/autoplay, lyrics,
@@ -22,19 +22,19 @@ platforms:
     build-for: [amd64]
 
 apps:
-  rustify:
-    command: bin/Rustify
+  rusty:
+    command: bin/Rusty
     extensions: [gnome]
-    common-id: io.github.davidonchik.Rustify
-    desktop: usr/share/applications/io.github.davidonchik.Rustify.desktop
+    common-id: io.github.execnakin.Rusty
+    desktop: usr/share/applications/io.github.execnakin.Rusty.desktop
     plugs:
       - network
       - audio-playback
       - home
       - removable-media
       - mpris
-  rustify-cli:
-    command: bin/rustify-cli
+  rusty-cli:
+    command: bin/rusty-cli
     plugs:
       - network
       - home
@@ -49,15 +49,15 @@ parts:
     override-build: |
       curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | \
         sh -s -- -y --profile minimal --default-toolchain stable
-  rustify:
+  rusty:
     after: [rust-deps]
     plugin: rust
     source: .
     rust-channel: "none"
     # Built with --locked.
     rust-path:
-      - crates/rustify
-      - crates/rustify-cli
+      - crates/rusty
+      - crates/rusty-cli
     build-packages:
       - build-essential
       - pkg-config
@@ -82,14 +82,14 @@ parts:
       - libgcc-s1
     override-build: |
       craftctl default
-      install -Dm644 packaging/linux/io.github.davidonchik.Rustify.desktop \
-        "$CRAFT_PART_INSTALL/usr/share/applications/io.github.davidonchik.Rustify.desktop"
-      install -Dm644 packaging/linux/io.github.davidonchik.Rustify.metainfo.xml \
-        "$CRAFT_PART_INSTALL/usr/share/metainfo/io.github.davidonchik.Rustify.metainfo.xml"
-      install -Dm644 assets/rustify_logo_512.png \
-        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/512x512/apps/io.github.davidonchik.Rustify.png"
-      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/usr/share/doc/rustify/LICENSE"
-      if [ -f crates/rustify-core/src/playplay/data/NOTICE.md ]; then
-        install -Dm644 crates/rustify-core/src/playplay/data/NOTICE.md \
-          "$CRAFT_PART_INSTALL/usr/share/doc/rustify/PLAYPLAY_NOTICE.md"
+      install -Dm644 packaging/linux/io.github.execnakin.Rusty.desktop \
+        "$CRAFT_PART_INSTALL/usr/share/applications/io.github.execnakin.Rusty.desktop"
+      install -Dm644 packaging/linux/io.github.execnakin.Rusty.metainfo.xml \
+        "$CRAFT_PART_INSTALL/usr/share/metainfo/io.github.execnakin.Rusty.metainfo.xml"
+      install -Dm644 assets/rusty_logo_512.png \
+        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/512x512/apps/io.github.execnakin.Rusty.png"
+      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/usr/share/doc/rusty/LICENSE"
+      if [ -f crates/rusty-core/src/playplay/data/NOTICE.md ]; then
+        install -Dm644 crates/rusty-core/src/playplay/data/NOTICE.md \
+          "$CRAFT_PART_INSTALL/usr/share/doc/rusty/PLAYPLAY_NOTICE.md"
       fi
