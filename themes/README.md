@@ -14,7 +14,7 @@ request with one is not merged. Its colors alone can become a color theme.
 A theme decides where things are, how they are drawn and how they move. It is a pull request with Rust code,
 and [AGENTS.md](AGENTS.md#part-one-a-theme) says where it goes and what it has to do. It can have
 [settings of its own](AGENTS.md#settings-of-its-own). It is a lot of work, so show the idea in an
-[issue](https://github.com/Davidonchik/rustify/issues) first.
+[issue](https://github.com/execNakin/rusty/issues) first.
 
 [`spotify.css`](spotify.css), [`liquid-glass.css`](liquid-glass.css) and [`apple-music.css`](apple-music.css)
 are not the themes themselves. They say who made them and what their sizes are.

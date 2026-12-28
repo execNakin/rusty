@@ -8,7 +8,7 @@ so find out first which one it is:
 | --- | --- | --- |
 | **A theme** | A whole look, like Spotify, Liquid Glass and Apple Music: where things are, how they are drawn and how they move. It is **written in Rust** and becomes part of the app. | Everyone, with the next version of Rusty, once its pull request is merged. [Part one](#part-one-a-theme) |
 | **A color theme** | One CSS file that only names colors. Each theme keeps the color theme chosen for it. | Everyone, in the gallery, once its pull request is merged. [Part two](#part-two-a-color-theme) |
-| **A change for oneself** | The settings of the theme in use, under **Themes > Appearance**, such as other corners and sizes. Or Custom CSS, which lies over every theme. | Only the person who made it. No pull request. [CUSTOM_CSS.md](https://github.com/Davidonchik/rustify/blob/main/themes/CUSTOM_CSS.md) |
+| **A change for oneself** | The settings of the theme in use, under **Themes > Appearance**, such as other corners and sizes. Or Custom CSS, which lies over every theme. | Only the person who made it. No pull request. [CUSTOM_CSS.md](https://github.com/execNakin/rusty/blob/main/themes/CUSTOM_CSS.md) |
 
 **CSS does not make a theme.** A file that gives Liquid Glass other corners, sizes and colors is a change
 for oneself, however good it looks. It is not taken into the project, a test turns it down, and the app only
@@ -41,13 +41,13 @@ except for the themes folder. They hold the account.
 
 ### Before you write
 
-Read the [Rusty skill](https://github.com/Davidonchik/rustify/blob/main/.agents/skills/rustify/SKILL.md):
+Read the [Rusty skill](https://github.com/execNakin/rusty/blob/main/.agents/skills/rusty/SKILL.md):
 it has the map of the code, how to build and test it, and the rules every change follows. Then look at how
 the three themes are made. `shell.rs`, `library.rs`, `pages.rs`, `playback.rs` and `stage.rs` draw Liquid
 Glass, `spotify.rs`, `sidebar.rs` and `toolbar.rs` what is different in Spotify, and `apple.rs` what is
 different in Apple Music.
 
-Show the idea before the work: an [issue](https://github.com/Davidonchik/rustify/issues) with a picture or
+Show the idea before the work: an [issue](https://github.com/execNakin/rusty/issues) with a picture or
 a sketch and a few sentences. Then nobody writes thousands of lines for something that does not fit.
 
 You need Rust, a computer that can run the app, and a way to look at its window.
@@ -150,7 +150,7 @@ of Rusty, not on the day it is merged.
 | A look at its window, by screenshots or control of the computer | To judge the result | Ask them for screenshots of the pages below |
 | GitHub, by `gh` or a browser they are signed in to | To propose it | They press **Suggest for everyone** on the page of the color theme, which opens GitHub with the file filled in |
 
-Look through the other files in [`themes`](https://github.com/Davidonchik/rustify/tree/main/themes) too: a
+Look through the other files in [`themes`](https://github.com/execNakin/rusty/tree/main/themes) too: a
 new one needs a name of its own and should not look like one of them.
 
 ### Write it, and look at it
@@ -281,14 +281,14 @@ And some advice:
 Ask them before you publish anything in their name. Then open **one pull request with one file**:
 
 ```sh
-gh repo fork Davidonchik/rusty --clone
+gh repo fork execNakin/rusty --clone
 cd rusty
 git switch -c color-theme/neon-rain
 cp /path/to/themes/neon-rain.css themes/
 git add themes/neon-rain.css
 git commit -m "Color theme: Neon Rain"
 git push -u origin color-theme/neon-rain
-gh pr create --repo Davidonchik/rusty --title "Color theme: Neon Rain" --body-file description.md
+gh pr create --repo execNakin/rusty --title "Color theme: Neon Rain" --body-file description.md
 ```
 
 - **Title**: `Color theme: Neon Rain`. For a change to one that is there already, with the new version:

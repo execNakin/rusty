@@ -1,171 +1,18 @@
-<p align="center">
-  <img src="assets/rusty_logo.png" width="104" alt="Логотип Rusty">
-</p>
+# Rusty
 
-<h1 align="center">Rusty</h1>
+[English](README.md)
 
-<p align="center">
-  <a href="README.md">English</a>
-  &nbsp;·&nbsp;
-  <strong>Русский</strong>
-</p>
+Rusty — самостоятельный форк [Rustify](https://github.com/Davidonchik/rustify) от Davidonchik и участников проекта. Исходные права указаны в [лицензии MIT](LICENSE).
 
-<p align="center">
-  <strong>Независимый нативный клиент Spotify на Rust — с собственным движком воспроизведения, каталогом и интерфейсом Liquid Glass.</strong>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Davidonchik/rustify/releases/latest"><img src="https://img.shields.io/github/v/release/Davidonchik/rustify?style=flat-square&label=release" alt="Последний релиз"></a>
-  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-5A67D8?style=flat-square" alt="Платформы: Windows, Linux, macOS">
-  <img src="https://img.shields.io/badge/Rust-2021-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust 2021">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Davidonchik/rustify?style=flat-square" alt="Лицензия MIT"></a>
-  <a href="https://buymeacoffee.com/Davidonchik"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=flat-square&amp;logo=buymeacoffee&amp;logoColor=black" alt="Buy Me a Coffee"></a>
-  <a href="https://t.me/rustify_official"><img src="https://img.shields.io/badge/Telegram-@rustify__official-26A5E4?style=flat-square&amp;logo=telegram&amp;logoColor=white" alt="Telegram: @rusty_official"></a>
-</p>
-
-<p align="center">
-  <a href="#скачать"><strong>Скачать</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://buymeacoffee.com/Davidonchik"><strong>Угостить кофе</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://t.me/rustify_official">Telegram</a>
-  &nbsp;·&nbsp;
-  <a href="LINUX.md">Заметки для Linux</a>
-  &nbsp;·&nbsp;
-  <a href="MACOS.md">Заметки для macOS</a>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/home.png" alt="Главный экран Rusty" width="100%">
-</p>
-
-Rusty не связан со Spotify AB. Воспроизведение, вход, каталог, кэширование и обработка звука реализованы внутри этого проекта; приложению не нужен установленный официальный клиент Spotify.
-
-## Скриншоты
-
-<table>
-  <tr>
-    <td width="50%">
-      <img src="docs/screenshots/don-toliver.png" alt="Страница исполнителя — Don Toliver">
-      <br>
-      <sub><b>Страницы исполнителей</b> — популярные треки, альбомы, синглы, биография и значки верификации</sub>
-    </td>
-    <td width="50%">
-      <img src="docs/screenshots/equalizer.png" alt="Эквалайзер — 6-полосный Basic с эффектом Underwater">
-      <br>
-      <sub><b>Эквалайзер и эффекты</b> — 6/12 полос, пресеты, автопредусиление, лимитер, спектр и эффекты</sub>
-    </td>
-  </tr>
-</table>
-
-## Скачать
-
-<!-- downloads:start -->
-<table align="center">
-  <tr>
-    <td align="center" valign="top" width="30%">
-      <br>
-      <img src="docs/downloads/windows.svg" width="60" alt=""><br>
-      <strong>Windows</strong><br>
-      <sub>x64 · Установщик</sub><br><br>
-      <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/Rustify-0.2.1-windows-x86_64-Setup.exe"><img src="docs/downloads/download.svg" width="154" alt="Скачать Rusty для Windows"></a>
-      <br><br>
-      <a href="#установка-в-windows">Как установить</a>
-    </td>
-    <td align="center" valign="top" width="30%">
-      <br>
-      <img src="docs/downloads/macos.svg" width="60" alt=""><br>
-      <strong>macOS</strong><br>
-      <sub>Apple silicon и Intel · 12+</sub><br><br>
-      <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/Rustify-0.2.1-macos-universal.dmg"><img src="docs/downloads/download.svg" width="154" alt="Скачать Rusty для macOS (DMG)"></a>
-      <br><br>
-      <a href="MACOS.md#running-on-a-mac">Первый запуск</a>
-    </td>
-    <td align="center" valign="top" width="40%">
-      <br>
-      <img src="docs/downloads/linux.svg" width="60" alt=""><br>
-      <strong>Linux</strong><br>
-      <sub>x86_64 · glibc 2.39+</sub><br><br>
-      <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/rustify_0.2.1_amd64.deb"><b>Ubuntu / Debian</b> · DEB</a><br>
-      <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/rustify-0.2.1-1.x86_64.rpm"><b>Fedora</b> · RPM</a><br>
-      <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/rustify-0.2.1-1-x86_64.pkg.tar.zst"><b>Arch / Manjaro</b> · PKG</a><br>
-      <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/Rustify-0.2.1-x86_64.AppImage"><b>Другие дистрибутивы</b> · AppImage</a>
-    </td>
-  </tr>
-</table>
-
-<p align="center">
-  <a href="https://github.com/Davidonchik/rustify/releases/tag/v0.2.1">Rusty 0.2.1</a>
-  &nbsp;·&nbsp; <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/Rustify-0.2.1-windows-x86_64.exe">Портативная версия для Windows</a>
-  &nbsp;·&nbsp; <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/Rustify-0.2.1-macos-universal.zip">ZIP для macOS</a>
-  &nbsp;·&nbsp; <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/rustify-0.2.1-linux-x86_64.tar.gz">tar.gz для Linux</a>
-  &nbsp;·&nbsp; <a href="https://github.com/Davidonchik/rustify/releases/download/v0.2.1/SHA256SUMS.txt">Контрольные суммы SHA-256</a>
-</p>
-
-<details>
-<summary><strong>Команды терминала для Linux</strong> · Скачивание и установка по дистрибутивам</summary>
-
-Выберите один из блоков. Пакеты добавят Rusty в меню приложений. AppImage запускается из папки, в которую вы его сохранили.
-
-**Ubuntu 24.04+ / Debian 13+**
+## Запуск из исходников
 
 ```sh
-curl -fLO https://github.com/Davidonchik/rustify/releases/download/v0.2.1/rustify_0.2.1_amd64.deb &&
-sudo apt install ./rusty_0.2.1_amd64.deb
+git clone https://github.com/execNakin/rusty.git
+cd rusty
+cargo run --locked --release -p rusty
 ```
 
-**Fedora**
-
-```sh
-curl -fLO https://github.com/Davidonchik/rustify/releases/download/v0.2.1/rustify-0.2.1-1.x86_64.rpm &&
-sudo dnf install ./rusty-0.2.1-1.x86_64.rpm
-```
-
-**Arch Linux / Manjaro**
-
-```sh
-curl -fLO https://github.com/Davidonchik/rustify/releases/download/v0.2.1/rustify-0.2.1-1-x86_64.pkg.tar.zst &&
-sudo pacman -U ./rusty-0.2.1-1-x86_64.pkg.tar.zst
-```
-
-**AppImage** · Права root не нужны
-
-```sh
-curl -fLo Rusty.AppImage https://github.com/Davidonchik/rustify/releases/download/v0.2.1/Rustify-0.2.1-x86_64.AppImage &&
-chmod +x Rusty.AppImage &&
-./Rusty.AppImage
-```
-
-Для установки только для текущего пользователя распакуйте архив Linux tar.gz и запустите `./install.sh` внутри распакованной папки. Зависимости времени выполнения и инструкции по сборке смотрите в [руководстве для Linux](LINUX.md).
-
-</details>
-<!-- downloads:end -->
-
-### NixOS / Nix (flake)
-
-Пользователи NixOS и Nix могут собрать или запустить Rusty напрямую из ветки `main` при включённых flakes:
-
-```sh
-nix run github:Davidonchik/rusty
-```
-
-Установить в свой профиль:
-
-```sh
-nix profile install github:Davidonchik/rusty
-```
-
-Или добавить как flake input:
-
-```nix
-inputs.rusty.url = "github:Davidonchik/rusty";
-# ...
-environment.systemPackages = [ inputs.rusty.packages.${pkgs.system}.default ];
-```
-
-Пакеты `.deb`, `.rpm`, Arch, AppImage и `.tar.gz` остаются стандартными вариантами загрузки для остальных дистрибутивов Linux.
-
-Rusty также подготовлен для публикации в Linux-репозиториях и магазинах: AUR (`rusty`), Flatpak/Flathub (`io.github.execnakin.Rusty`), Snap Store (`rusty`) и Nix/NixOS flake. Пакеты `.flatpak` и `.snap` прикладываются к релизам на GitHub; автоматическая публикация в AUR и Snap Store включается секретами `AUR_SSH_PRIVATE_KEY` и `SNAPCRAFT_STORE_CREDENTIALS`, а первичная отправка в Flathub выполняется вручную. Подробности, команды установки и настройка — в [LINUX.md](LINUX.md#package-repositories-and-stores).
+Запустите трек и выберите полноэкранный режим в меню плеера, чтобы открыть виниловый проигрыватель. Rusty хранит данные отдельно и не проверяет обновления Rustify.
 
 ## Возможности
 
@@ -192,7 +39,7 @@ Rusty также подготовлен для публикации в Linux-р�
 
 Откройте десктопное приложение Discord и включите **Settings → Discord Rich Presence → Share listening activity** в Rusty. Rusty использует собственное зарегистрированное приложение Discord (`1583970475883626640`) через [настольный RPC Discord](https://docs.discord.com/developers/discord-social-sdk/development-guides/setting-rich-presence#rich-presence-without-authentication). Токен бота или отдельный лаунчер не нужны.
 
-Активность показывает название трека, исполнителя и прогресс воспроизведения. Для публичных треков и эпизодов Spotify нажатие на название или обложку открывает их в Spotify. Кнопка **GitHub** открывает [репозиторий Rusty](https://github.com/Davidonchik/rustify). Discord показывает эту кнопку только другим пользователям. При паузе или остановке активность исчезает. Когда воспроизведение продолжается, она снова показывает текущую позицию в треке. Кто её видит, зависит от настроек Activity Privacy в Discord.
+Активность показывает название трека, исполнителя и прогресс воспроизведения. Для публичных треков и эпизодов Spotify нажатие на название или обложку открывает их в Spotify. При паузе или остановке активность исчезает. Когда воспроизведение продолжается, она снова показывает текущую позицию в треке. Кто её видит, зависит от настроек Activity Privacy в Discord.
 
 Настройка **Показывать в Discord как** определяет, чью активность показывает Discord:
 
@@ -222,14 +69,6 @@ Rusty также подготовлен для публикации в Linux-р�
 
 **Apply and reconnect** останавливает воспроизведение и текущие загрузки и заново подключается к Spotify. Выбор действует на всё, что загружает Rusty, включая Spotify Connect и обновления. Пароль хранится так же, как вход в аккаунт: в Windows и macOS зашифрован, в Linux лежит в файле, доступном только вам.
 
-## Установка в Windows
-
-Запустите портативный `.exe` напрямую или установите Rusty в свой аккаунт Windows через **Setup**.
-
-Откройте **Setup** или выберите **Settings → Install Rusty** в портативной копии. Папка по умолчанию — `%LOCALAPPDATA%\Programs\Rusty`. Нажмите на индикатор свободного места, чтобы выбрать другой диск, или **Browse**, чтобы указать папку. Полоса показывает, сколько места занято. Setup добавляет ярлык в меню «Пуск» и по умолчанию ярлык на рабочем столе. После установки Rusty запускается автоматически. Скачанный установщик можно удалить.
-
-Обновления заменяют `Rusty.exe` на месте и один раз показывают краткий список изменений на главной странице. Переустановка закрывает все открытые окна Rusty перед заменой приложения, а повторный запуск уже открытого Rusty выводит его окно на передний план. Чтобы удалить приложение, откройте **Settings → Apps → Installed apps** в Windows. Удаление сохраняет локальные данные и вход в аккаунт. Если нужно удалить и сохранённую сессию Rusty, сначала выйдите из аккаунта.
-
 ## Платформы
 
 | ОС | Сборка / запуск |
@@ -251,14 +90,6 @@ cargo build --release --workspace
 cargo test --offline --workspace
 ```
 
-## Поддержка
-
-Rusty — бесплатный независимый проект. Если он вам полезен, поддержите разработку на [Buy Me a Coffee](https://buymeacoffee.com/Davidonchik).
-
-## Сообщество
-
-Обновления и обсуждение: [Telegram — @rusty_official](https://t.me/rustify_official).
-
 ## Данные и конфиденциальность
 
 Spotify Connect включён по умолчанию. Он регистрирует эту установку в Spotify и передаёт состояние воспроизведения: текущий трек Spotify, позицию, громкость и следующие треки. Локальные файлы исключены. Отключить его можно в **Settings → Playback** или под списком устройств.
@@ -271,13 +102,9 @@ Spotify Connect включён по умолчанию. Он регистрир�
 
 - Windows: `%LOCALAPPDATA%\rusty`
 - Linux: `~/.local/share/rusty` (`$XDG_DATA_HOME/rusty`)
-- macOS: `~/Library/Application Support/rusty`
+- macOS: `~/Library/Application Support/Rusty`
 
 Токены, ключи и `session.json` никогда не коммитятся в репозиторий.
-
-## Подпись кода
-
-Windows-сборки релизов собираются из этого публичного репозитория через GitHub Actions. Rusty подал заявку в SignPath Foundation на бесплатную подпись кода Windows-релизов: *Free code signing provided by SignPath.io, certificate by SignPath Foundation.* До одобрения заявки Windows-сборки публикуются без подписи. Политика подписи описана в [CODE_SIGNING.md](CODE_SIGNING.md).
 
 ## Ограничения
 
