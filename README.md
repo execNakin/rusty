@@ -14,6 +14,18 @@ cargo run --locked --release -p rusty
 
 Play a track and expand the player from the playback bar to open Vinyl. You can switch between windowed and full-screen playback from the player menu. Rusty uses Liquid Glass for its interface. Rusty stores its own settings and sign-in data and skips Rustify’s automatic update check.
 
+## Windows download
+
+Open the latest successful **Test** run and download **Rusty-Windows-x86_64** under **Artifacts**. Extract the ZIP and run the portable executable or the executable ending in `-Setup.exe` to install it for your Windows account. [GitHub Actions](https://github.com/execNakin/rusty/actions/workflows/test.yml)
+
+## Playback controls
+
+- **Vinyl**. Expand the playback bar. In larger layouts, use the buttons next to the record to cycle through five finishes and seven visualization modes. Drag the tonearm left or right to seek. Save one timestamp per track with **Save**, click the timestamp to return, and use the unpin button to remove it.
+- **Home**. The Now Playing card shows your current track and lets you resume playback or open Vinyl.
+- **Mini Player**. Open the compact, always-on-top player from the playback menu. Local playback shows stereo levels when visualization is enabled.
+- **Equalizer**. Edit one slot, switch between **A** and **B** to compare settings for the current output, and watch the left and right output levels during local playback. The comparison is available during the current app session.
+- **Lyrics**. Click a timed word to seek to it. Lines without word timing seek to the beginning of the line.
+
 ## Features
 
 - OAuth device-flow login;
@@ -22,10 +34,8 @@ Play a track and expand the player from the playback bar to open Vinyl. You can 
 - queue, shuffle, Smart Shuffle with similar songs, repeat, autoplay, and smooth track transitions;
 - Incremental playback of Ogg Vorbis, FLAC, and local files with a small audio buffer and a disk cache;
 - all songs equally loud, like in Spotify, with the levels Loud, Normal and Quiet;
-- Basic/Pro equalizer (6/12 bands), presets, auto preamp, limiter, spectrum, and effects: Underwater, Underwater Wave, Lo-Fi, Telephone, Echo, Chorus, Reverb;
-- Three versions of the interface, Spotify, Liquid Glass and Apple Music, chosen on the first start and on the **Themes** page;
+- Basic/Pro equalizer (6/12 bands), presets, auto preamp, limiter, spectrum, and effects: Underwater, Underwater Wave, Lo-Fi, Telephone, Echo, Chorus, Reverb, and Warmth;
 - 39 languages, and the first start picks the one your system is in;
-- [Themes](#themes): three themes, a gallery of color themes made by people, and CSS for changes of your own;
 - Mix: songs of a playlist or an album blend into each other on the beat, with tempo, key and an editor for every transition;
 - Songs in another key or at another tempo, each without changing the other: press the BPM or the key on the player;
 - Lyrics from Spotify and LRCLIB, highlighted by word, by line, or as a fill;
@@ -35,22 +45,12 @@ Play a track and expand the player from the playback bar to open Vinyl. You can 
 - shortcuts of your choice, in Rusty and in other windows: turn on **Settings → Keyboard → Shortcuts in other windows**;
 - Spotify DJ for eligible Premium accounts: open DJ beside the volume slider, then type a request, pick a suggestion, or let DJ choose. The button that sends a request also stops it while DJ is still thinking. DJ's spoken introductions bypass the music equalizer. Use **Skip speech** to skip one introduction or **Auto-skip voice** to skip all of them;
 - [Spotify Connect (beta)](#spotify-connect-beta) for two-way playback control and device switching;
-- GitHub Releases auto-updates in an iOS-style sheet: **Update Now / Not Now**, download progress/pause, and SHA-256 verification;
 - one running copy: launching Rusty again brings the open window forward, and reinstalling closes it automatically;
 - Windows: per-user installer and portable `.exe`; Linux: `.deb`, `.rpm`, `.pkg.tar.zst`, AppImage, `.tar.gz`, Flatpak, Snap, AUR, and NixOS/Nix flake; macOS: universal `.dmg` and `.zip`.
 
-## Themes
+## Appearance
 
-**Themes** in the side panel, or the palette in the bar of the Spotify version, shows the gallery:
-
-- **Themes** are whole looks: where things are, how they are drawn and how they move. They are written in Rust and part of the app. Spotify and Liquid Glass are ours, and Apple Music by [Glongq](https://github.com/Glongq) looks and works like the app on a Mac, light or dark. A press on a card opens its page with pictures, and **Use theme** on the picture puts it on. Every theme has settings of its own on the **Appearance** tab, such as its glass, corners and sizes, next to the zoom level and the performance.
-- **Color themes** only change colors. Each theme keeps the colors chosen for it; **Default** goes back to the colors of the theme. In Liquid Glass the background comes from the music, or from the color theme if you like that better.
-
-**New color theme** starts one of your own with the colors you have now. You change them on its page, and **Suggest for everyone** there puts it on GitHub. A new theme is a pull request with Rust code and comes to everybody with the next version. **Copy guide for an AI** copies what an assistant needs to know for either. See [themes/README.md](themes/README.md).
-
-**Custom CSS** at the end of the page is for changes of your own that lie over every theme.
-
-Rusty loads the gallery and its pictures from this repository when you open the page. Its files only hold numbers and colors and cannot run code or load anything.
+Rusty uses Liquid Glass. Open **Themes** in the sidebar to adjust the glass, fonts, shapes, and colors. Appearance settings also include zoom and reduced motion.
 
 ## Discord Rich Presence
 
@@ -84,7 +84,7 @@ Choose the proxy in **Settings → Proxy**, or with **Proxy settings** on the si
 - **No proxy** always connects directly.
 - **HTTP**, **SOCKS4**, and **SOCKS5** need a host and a port. HTTP and SOCKS5 also take a username and password. A SOCKS5 proxy looks up host names itself; with SOCKS4 your system does.
 
-**Apply and reconnect** stops playback and running downloads, and connects to Spotify again. The choice covers everything Rusty loads, including Spotify Connect and updates. The password is stored like your sign-in: encrypted on Windows and macOS, in a file only you can read on Linux.
+**Apply and reconnect** stops playback and running downloads, and connects to Spotify again. The choice covers everything Rusty loads, including Spotify Connect. The password is stored like your sign-in: encrypted on Windows and macOS, in a file only you can read on Linux.
 
 ## Platforms
 
@@ -103,8 +103,8 @@ You need Rust (edition 2021) and the system audio/graphics libraries:
 - Windows: MSVC toolchain and Windows SDK.
 
 ```sh
-cargo build --release --workspace
-cargo test --offline --workspace
+cargo build --locked --release --workspace
+cargo test --locked --workspace
 ```
 
 ## Data and privacy

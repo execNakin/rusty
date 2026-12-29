@@ -384,10 +384,6 @@ impl Desk {
                             let (r, h) = hit(ui, j, vr, text);
                             (r.clicked(), h)
                         };
-                        if pressed && synced {
-                            self.seek_active(l.lines[j].start_ms.saturating_add_signed(-(self.extra.offset as i64)));
-                            ui.ctx.set(manual, 0.01f64)
-                        }
                         let distance = ((vr.center().y - b.center().y) / b.height()).abs();
                         let shade = |sung: bool, h: f32| {
                             if let Some(paper) = paper {
@@ -411,6 +407,21 @@ impl Desk {
                         let left = |x: &TextLayout| origin.x - x.size.x * if centered { 0.5 } else if l.is_rtl { 1. } else { 0. };
                         let at = vec2(left(&main), vr.center().y - height * 0.5);
                         let scale = 1. + if self.extra.reduce { 0. } else { lit * if flat { 0.07 } else if big { 0.12 } else { 0.065 } };
+                        if pressed && synced {
+                            let line = &l.lines[j];
+                            let mut target = line.start_ms;
+                            if let Some(pointer) = ui.ctx.input.pointer {
+                                let point = origin + (pointer - origin) / scale - at;
+                                if point.x >= 0. && point.x < main.size.x && point.y >= 0. && point.y < main.size.y {
+                                    let byte = main.hit(point);
+                                    if let Some(cue) = line.syllables.iter().rev().find(|cue| cue.start <= byte) {
+                                        target = cue.start_ms;
+                                    }
+                                }
+                            }
+                            self.seek_active(target.saturating_add_signed(-(self.extra.offset as i64)));
+                            ui.ctx.set(manual, 0.01f64)
+                        }
                         let dim = shade(active.is_some_and(|x| n < x), h);
                         // The line being sung leans toward the accent color, and a short bar sits under it.
                         let sung_color = WHITE.lerp(accent_color().lerp(WHITE, 0.35), lit * 0.35);

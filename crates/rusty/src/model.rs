@@ -881,6 +881,9 @@ pub struct Extras {
     pub eq_detail: [f32; 6],
     pub eq_preamp: Option<f32>,
     pub eq_no_spectrum: bool,
+    pub vinyl_finish: usize,
+    pub vinyl_visual: usize,
+    pub song_marks: std::collections::HashMap<String, u64>,
     #[serde(
         default,
         alias = "eq_underwater",

@@ -2,14 +2,13 @@
 
 ## What’s new
 
-- Liquid Glass is the sole interface theme. Its appearance settings remain available.
-- Vinyl opens from the playback bar and stays visible when switching between windowed and full-screen playback.
-- The record now has a tonearm and cover-colored lighting. The spectrum ring responds to local playback when spectrum visualization is enabled.
-- The equalizer spectrum and the active lyric line use the interface accent color.
+- Vinyl adds five record finishes, seven visualization modes, a draggable tonearm, and a saved timestamp for each track.
+- The equalizer adds A/B comparison and left and right output meters. Timed lyrics can seek to individual words.
+- Home adds a Now Playing card, and the always-on-top Mini Player opens in a wide layout with stereo levels.
 
-## Initial Rusty source version
+## Platform notes
 
-- Adds the Vinyl fullscreen player with rotating artwork and previous and next track cards.
-- Uses separate application data and disables automatic update checks from Rustify.
+- The Windows CI build packages portable and Setup executables. Download the ZIP from the artifacts of a successful [Test run](https://github.com/execNakin/rusty/actions/workflows/test.yml).
+- Rusty uses Liquid Glass and stores its own app data. Vinyl works in a normal window and in full screen.
 
-See the [source build instructions](README.md#run-from-source). For the history before the fork, see [Rustify releases](https://github.com/Davidonchik/rustify/releases).
+See the [source build instructions](README.md#run-from-source) and the [upstream Rustify release history](https://github.com/Davidonchik/rustify/releases).

@@ -6,8 +6,8 @@ use rust_glass::winit::{
     window::WindowLevel,
 };
 
-const MINI_W: f64 = 320.;
-const MINI_H: f64 = 320.;
+const MINI_W: f64 = 440.;
+const MINI_H: f64 = 120.;
 const MINI_MIN_W: f64 = 320.;
 const MINI_MIN_H: f64 = 104.;
 const LYRICS_HEADER_H: f32 = 148.;
@@ -311,6 +311,8 @@ impl MiniWindow {
             height: (MINI_H * scale).round() as u32, ..current
         };
         if let Some(m) = monitor {
+            p.x = m.x.saturating_add((m.width.saturating_sub(p.width) / 2) as i32);
+            p.y = m.y.saturating_add((40. * scale).round() as i32);
             p = fit_window_placement(w, p, m, (16. * scale).round() as u32);
         }
         w.set_min_inner_size(Some(LogicalSize::new(
@@ -902,6 +904,17 @@ pub fn draw(
             ui.mask=previous_mask;
             ui.painter().stroke(art.shrink(0.5),radius,1.,Color::white(0.12));
         }
+        if !cover && snapshot.playing {
+            let levels: [f32; 2] = ui.ctx.get(Id::new("mini-output"));
+            let tint = mini_accent();
+            for (i, level) in levels.into_iter().enumerate() {
+                let y = art.bottom() - 10. + 4. * i as f32;
+                let width = (art.width() - 16.).max(0.) * level.clamp(0., 1.).sqrt();
+                if width > 1. {
+                    ui.painter().fill(rect(art.left()+8., y, width, 2.), 1., tint.lerp(WHITE, 0.5));
+                }
+            }
+        }
         let meta_artist=if snapshot.loading {tr("Loading track…")} else {&snapshot.artist};
         text(ui,l.title,&snapshot.title,if cover{18.}else{14.},Weight::Bold,if cover{WHITE}else{text_color()});
         text(ui,l.artist,meta_artist,if cover{13.}else{11.},Weight::Regular,
@@ -1082,6 +1095,11 @@ impl Desk {
             }else{self.v.mini_lyrics.clear();LyricsPanel{open:true,..Default::default()}};
         let tint = song.as_ref().and_then(|t| t.color.or_else(|| self.art.color(&t.art))).unwrap_or(0x8056fa);
         let wall = song.as_ref().and_then(|t| self.art.mini_backdrop(ctx, &t.art));
+        let levels = if self.audio.is_playing() && self.remote_target().is_none() && !self.extra.eq_no_spectrum && !self.extra.reduce {
+            ctx.request_repaint_after(std::time::Duration::from_millis(if self.extra.eco { 100 } else { 50 }));
+            self.player.equalizer().output_levels().0
+        } else { [0.; 2] };
+        ctx.set(Id::new("mini-output"), levels);
         let snap=Snapshot {
             track_key:song.as_ref().map(|t|format!("{}:{}",t.uri,self.audio.playback_generation)).unwrap_or_default(),
             title:song.as_ref().map(|t|t.title.clone()).unwrap_or_else(||tr("Nothing playing").into()),

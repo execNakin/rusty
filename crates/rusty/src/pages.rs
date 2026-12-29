@@ -1197,6 +1197,32 @@ impl Desk {
         let active = chips.iter().position(|c| c.0 == id).unwrap_or(0);
         let picked = self.choices(ui, "facets", &labels, active);
         ui.space(16.);
+        if id.is_empty() && ui.available_width() >= 400. && !css::spotify() {
+            if let Some(song) = self.audio.now_playing.clone() {
+                let width = ui.available_width();
+                let hero = ui.allocate(vec2(width, 144.));
+                let accent = song.color.map(Color::hex).unwrap_or_else(accent_color);
+                ui.painter().gradient(hero,22.,accent.fade(0.42),Color::black(0.28),vec2(1.,0.));
+                ui.painter().stroke(hero,22.,1.,Color::white(0.13));
+                self.cover(ui,sub(hero,16.,16.,112.,112.),&song.art,false,Icon::Music);
+                let row = |y,h| sub(hero,148.,y,width-220.,h);
+                text(ui,row(20.,20.),tr("Now playing"),13.,Weight::Semibold,MUTED);
+                text(ui,row(44.,36.),&song.title,24.,Weight::Bold,WHITE);
+                text(ui,row(82.,22.),&song.artist_names,15.,Weight::Medium,MUTED);
+                let bar = row(116.,4.);
+                let ratio = self.audio.position_ms as f32 / self.audio.duration_ms.max(1) as f32;
+                ui.painter().fill(bar,2.,Color::white(0.18));
+                ui.painter().fill(sub(bar,0.,0.,bar.width()*ratio.min(1.),4.),2.,WHITE);
+                if hit(ui,"home-record",sub(hero,0.,0.,width-64.,144.),&song.title).0.clicked() {
+                    self.expand_player();
+                }
+                let (glyph,label) = if self.audio.is_on() {(Icon::Pause,tr("Pause"))} else {(Icon::Play,tr("Resume"))};
+                if icon(ui,"home-toggle",sub(hero,width-60.,50.,44.,44.),glyph,label,false) {
+                    self.toggle();
+                }
+                ui.space(18.);
+            }
+        }
         self.home_cards(ui, route, h);
         if let Some(n) = picked {
             if let Some(h) = h {

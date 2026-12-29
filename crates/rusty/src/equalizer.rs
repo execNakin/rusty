@@ -296,6 +296,8 @@ pub struct Editor {
     edges: Vec<f32>,
     edges_response: bool,
     undo: Option<Profile>,
+    comparison: Option<(Option<String>, Profile)>,
+    comparing_b: bool,
     dragging: bool,
     naming: bool,
     typing: bool,
@@ -346,7 +348,7 @@ impl Desk {
         let hint_height = if narrow { 24. } else { 0. };
         let show_amount = self.extra.eq_enabled && EqEffect::from_index(self.extra.eq_effect as usize) != EqEffect::None;
         let amount_height = if show_amount { 38. } else { 0. };
-        let card = ui.allocate(vec2(width, 446. + view + trim + hint_height + amount_height));
+        let card = ui.allocate(vec2(width, 502. + view + trim + hint_height + amount_height));
         if !card.intersects(&ui.clip) {
             return;
         }
@@ -587,6 +589,38 @@ impl Desk {
             right(ui, sub(row, w - 44., 0., 44., amount_height), &format!("{value:.0}%"), 13., Weight::Medium, WHITE);
         }
 
+        let footer = line(card.height() - 58., 40.);
+        if self.v.eq.comparison.as_ref().is_some_and(|(output, _)| output != &self.extra.output) {
+            self.v.eq.comparison = None;
+            self.v.eq.comparing_b = false;
+        }
+        let mut selected = self.v.eq.comparing_b as usize;
+        if ui.in_rect("eq-compare", sub(footer, 0., 0., 108., 36.), |ui| {
+            ui.add(Segmented::new(&mut selected, &["A", "B"]).width(108.))
+        }).changed() {
+            let previous = self.v.eq.comparison.replace((self.extra.output.clone(), self.extra.profile()));
+            if let Some((_, profile)) = previous {
+                self.extra.restore_profile(profile);
+            }
+            self.v.eq.comparing_b = selected == 1;
+        }
+        if w > 220. && self.remote_target().is_none() {
+            let peaks = if self.audio.is_playing() {
+                ui.ctx.request_repaint_after(std::time::Duration::from_millis(if self.extra.eco { 100 } else { 50 }));
+                self.player.equalizer().output_levels().0
+            } else { [0.; 2] };
+            for (i, peak) in peaks.into_iter().enumerate() {
+                let y = i as f32 * 18.;
+                text(ui, sub(footer, 122., y, 16., 18.), ["L", "R"][i], 11., Weight::Bold, MUTED);
+                let meter = sub(footer, 142., y + 6., w - 146., 6.);
+                let fraction = (1. + peak.max(0.001).log10() / 3.).clamp(0., 1.);
+                ui.painter().fill(meter, 3., Color::white(0.12));
+                if fraction > 0. {
+                    let lit = sub(meter, 0., 0., meter.width() * fraction, 6.);
+                    ui.painter().gradient(lit, 3., accent_color(), accent_color().lerp(WHITE, fraction * 0.65), vec2(1., 0.));
+                }
+            }
+        }
         if before != self.extra.profile() {
             if !self.v.eq.dragging {
                 self.v.eq.undo = Some(before);

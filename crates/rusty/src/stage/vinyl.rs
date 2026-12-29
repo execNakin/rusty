@@ -14,6 +14,7 @@ pub(super) struct Record {
     levels: Vec<f32>,
     edges: Vec<f32>,
     sampled: f64,
+    needle: Option<(u64, f32)>,
 }
 
 impl Record {
@@ -64,11 +65,52 @@ impl Desk {
         let bottom = if compact { 248. } else { 220. };
         let d = (a.height() - bottom - 24.).min(w * 0.64).min(800.);
         let disc = Rect::from_center_size(a.center() - vec2(0., bottom * 0.5), vec2(d, d));
+        let shift = if self.extra.reduce || self.v.bar_old.is_none() {
+            0.
+        } else {
+            1. - phase(ui.ctx.time, self.v.bar_since, 0.48)
+        };
+        if shift > 0. {
+            ui.ctx.request_repaint();
+        }
+        let disc = disc.translate(vec2(self.v.bar_sign * d * 0.18 * shift, 0.));
         let mid = disc.center();
         let live = self.audio.is_playing();
         let running = live && !ui.ctx.theme.reduce_motion;
         let remote = self.remote_target().is_some();
         let no_spectrum = self.extra.eq_no_spectrum;
+        let finishes = ["Black", "Gold", "Smoke", "Ice", "Rose"];
+        let visuals = ["Spectrum", "Orbit", "Galaxy", "Minimal", "Aurora", "Liquid", "Analog"];
+        let finish = self.extra.vinyl_finish % finishes.len();
+        let visual = self.extra.vinyl_visual % visuals.len();
+        if w >= 470. && a.height() >= 450. {
+            let left = sub(a, 0., 52., 104., 32.);
+            if pill(ui, "finish", left, finishes[finish], Some(Icon::Palette), false) {
+                self.extra.vinyl_finish = (finish + 1) % finishes.len();
+                self.save();
+            }
+            if pill(ui, "visual", left.translate(vec2(0., 38.)), visuals[visual], None, false) {
+                self.extra.vinyl_visual = (visual + 1) % visuals.len();
+                self.save();
+            }
+            if self.audio.duration_ms > 0 && !song.uri.is_empty() {
+                let mark = self.extra.song_marks.get(&song.uri).copied();
+                let label = mark.map(format_ms).unwrap_or_else(|| tr("Save").to_owned());
+                let area = sub(a, w - 110., 52., 106., 32.);
+                if pill(ui, "bookmark", area, &label, Some(Icon::Pin), mark.is_some()) {
+                    if let Some(time) = mark {
+                        self.seek_active(time.min(self.audio.duration_ms));
+                    } else {
+                        self.extra.song_marks.insert(song.uri.clone(), self.audio.position_ms);
+                        self.save();
+                    }
+                }
+                if mark.is_some() && icon(ui, "forget", sub(a, w - 42., 90., 36., 36.), Icon::PinOff, tr("Remove"), false) {
+                    self.extra.song_marks.remove(&song.uri);
+                    self.save();
+                }
+            }
+        }
         let record = &mut self.v.stage.vinyl;
         record.advance(ui.ctx.time, running);
         if running {
@@ -80,12 +122,10 @@ impl Desk {
         // Spectrum taps the same equalizer output the equalizer page reads, and goes quiet without sound.
         record.levels.resize(RING, 0.);
         if record.edges.len() != RING + 1 {
-            record.edges = (0..=RING)
-                .map(|k| 20. * 1000f32.powf(k as f32 / RING as f32))
-                .collect();
+            record.edges = (0..=RING).map(|k| 20. * 1000f32.powf(k as f32 / RING as f32)).collect();
         }
         let mut energy = 0.;
-        if !remote && !no_spectrum {
+        if !remote && !no_spectrum && visual != 3 {
             if live {
                 let period = if self.extra.eco || self.extra.reduce { 0.085 } else { 0.033 };
                 let t = ui.ctx.time;
@@ -107,8 +147,13 @@ impl Desk {
             energy = record.levels.iter().take(RING / 4).sum::<f32>() / (RING as f32 / 4.);
         }
 
+        if remote || no_spectrum || visual == 3 {
+            record.levels.fill(0.);
+        }
         // A soft halo in the cover's color, breathing with the bass.
-        let halo = ui.ctx.animate(Id::new("vinyl-halo"), (0.26 + 0.22 * energy.clamp(0., 1.)).min(0.75), Tuning::SMOOTH);
+        let halo = ui
+            .ctx
+            .animate(Id::new("vinyl-halo"), (0.26 + 0.22 * energy.clamp(0., 1.)).min(0.75), Tuning::SMOOTH);
         ui.painter().shadow(disc, d / 2., 72., glow.fade(halo));
 
         // The ring of bars sits just outside the edge and grows outward with the music.
@@ -116,8 +161,20 @@ impl Desk {
             let r0 = d * 0.5 + 10.;
             let longest = (d * 0.055).min(44.);
             let step = std::f32::consts::TAU / RING as f32;
+            if visual == 6 {
+                let (peaks, _) = self.player.equalizer().output_levels();
+                for (i, peak) in peaks.into_iter().enumerate() {
+                    let start = if i == 0 { 2.55 } else { -0.59 };
+                    ui.painter().arc(mid, r0, 5., start, 1.18, Color::white(0.1), Color::white(0.15));
+                    let sweep = 1.18 * (1. + peak.max(0.001).log10() / 3.).clamp(0., 1.);
+                    ui.painter().arc(mid, r0, 5., start, sweep, glow, WHITE);
+                }
+            }
             let mut p = ui.painter();
             for (i, v) in record.levels.iter().enumerate() {
+                if visual == 6 {
+                    break;
+                }
                 let level = v.clamp(0., 1.);
                 if level < 0.004 {
                     continue;
@@ -125,6 +182,35 @@ impl Desk {
                 let len = 2. + longest * level;
                 let start = i as f32 * step - step * 0.5 + step * 0.24;
                 let sweep = step * 0.52;
+                if visual == 4 || visual == 5 {
+                    let wave = (start * 4. + angle * 6.).sin();
+                    let radius = r0 + len * 0.4 + wave * 5.;
+                    let point = mid + vec2(start.cos(), start.sin()) * radius;
+                    let size = 12. + len;
+                    let color = glow.lerp(accent_color(), wave * 0.5 + 0.5);
+                    let spot = Rect::from_center_size(point, Vec2::splat(size));
+                    if visual == 4 {
+                        p.shadow(spot, size / 2., 24., color.fade(0.36));
+                    } else {
+                        p.fill(spot, size / 2., color.fade(0.35));
+                    }
+                    continue;
+                }
+                if visual == 1 || visual == 2 {
+                    let count = if visual == 1 { 1 } else { 4 };
+                    for j in 0..count {
+                        let phase = start + angle * (1. + j as f32 * 0.25);
+                        let dist = r0 + (len + 6.) * (j + 1) as f32 / count as f32;
+                        let pt = mid + vec2(phase.cos(), phase.sin()) * dist;
+                        let diameter = (2. + level * 9.) / (j + 1) as f32;
+                        p.fill(
+                            Rect::from_center_size(pt, Vec2::splat(diameter)),
+                            Corner::Capsule,
+                            glow.lerp(WHITE, level),
+                        );
+                    }
+                    continue;
+                }
                 p.arc(
                     mid,
                     r0 + longest * 0.5,
@@ -142,6 +228,10 @@ impl Desk {
         let p = &mut ui.painter();
         p.shadow(disc, d / 2., 28., Color::black(0.55));
         p.image(disc, d / 2., id, rect(0., 0., 1., 1.), Color::WHITE);
+        let tint = [0, 0xffb64a, 0xb4afc0, 0x60dfff, 0xff729e][finish];
+        if finish != 0 {
+            p.gradient(disc, d / 2., Color::hex(tint).fade(0.38), Color::hex(tint).fade(0.06), vec2(0., 1.));
+        }
         p.stroke(disc, d / 2., 1., glow.lerp(WHITE, 0.55).fade(0.5));
         if let Some((id, fade, aspect)) = self.photo_ready(ui.ctx, &song.art, label.width()) {
             ui.painter()
@@ -155,13 +245,49 @@ impl Desk {
 
         // A tonearm from the top right: off the record while stopped, on the grooves while playing.
         let on = ui.ctx.animate_bool(Id::new("vinyl-arm"), live, Tuning::new(0.55, 0.78)).clamp(0., 1.);
+        let mut needle_active = false;
         if d >= 180. {
-            let pivot = mid + vec2(d * 0.50, -d * 0.44);
-            let rest = mid + vec2(d * 0.68, -d * 0.02);
-            let play = mid + vec2(d * 0.34, d * 0.11);
-            let end = rest.lerp(play, on);
+            let pivot = mid + vec2(d * 0.48, -d * 0.38);
+            let rest = mid + vec2(d * 0.54, -d * 0.18);
+            let duration = self.audio.duration_ms;
+            let progress = self.audio.position_ms as f32 / duration.max(1) as f32;
+            let needle = &mut self.v.stage.vinyl.needle;
+            let generation = self.audio.playback_generation;
+            if needle.is_some_and(|(track, _)| track != generation) {
+                *needle = None;
+            }
+            let tip = |pos: f32| mid + vec2(d * (0.46 - 0.13 * pos.clamp(0., 1.)), d * 0.11);
+            let mut end = rest.lerp(tip(progress), on);
+            if duration > 0 {
+                let handle = Rect::from_center_size(end, Vec2::splat((d * 0.09).max(32.)));
+                let r = ui.interact(ui.make_id("needle"), handle, Sense::Drag);
+                needle_active = r.held || r.hovered || r.released;
+                if r.pressed {
+                    *needle = Some((generation, progress.clamp(0., 1.)));
+                }
+                let drag = r.pointer.map_or(0., |pt| pt.x - ui.ctx.input.press_origin.x);
+                let seek = |start: f32| (start - drag / (d * 0.13)).clamp(0., 1.);
+                if r.held {
+                    if let Some((_, start)) = *needle {
+                        let pos = seek(start);
+                        end = tip(pos);
+                        center(
+                            ui,
+                            Rect::from_center_size(end + vec2(0., -28.), vec2(90., 24.)),
+                            &format_ms((duration as f32 * pos) as u64),
+                            14.,
+                            Weight::Bold,
+                            WHITE,
+                        );
+                    }
+                } else if let Some((_, start)) = needle.take() {
+                    if r.released && drag.abs() >= 2. {
+                        self.seek_active((duration as f64 * seek(start) as f64) as u64);
+                    }
+                }
+            }
             let dir = (end - pivot).normalized();
-            let back = pivot - dir * d * 0.11;
+            let back = pivot - dir * d * 0.075;
             let metal = Color::hex(0x30292b);
             let shine = Color::white(0.32);
             {
@@ -183,7 +309,7 @@ impl Desk {
             }
         }
 
-        if ui.ctx.input.pointer.is_none_or(|pt| (pt - mid).length() <= d / 2.) {
+        if !needle_active && ui.ctx.input.pointer.is_none_or(|pt| (pt - mid).length() <= d / 2.) {
             let r = hit(ui, "art", disc, if self.audio.is_on() { tr("Pause") } else { tr("Play") }).0;
             if r.clicked() {
                 self.toggle()
@@ -213,7 +339,17 @@ impl Desk {
         let (r, hover) = hit(ui, ("vinyl", step), a, &format!("{caption} · {}", track.title));
         let a = a.translate(vec2(0., -4. * hover));
         let rim = glow.lerp(Color::hex(0xffc399), 0.5).lerp(WHITE, hover * 0.35);
-        ui.painter().turned(-0.035 * step as f32, |p| {
+        let tilt = ui
+            .ctx
+            .input
+            .pointer
+            .map_or(0., |pt| ((pt.y - a.center().y) / a.height()).clamp(-0.5, 0.5));
+        let turn = if ui.ctx.theme.reduce_motion {
+            0.
+        } else {
+            -0.035 * step as f32 + tilt * hover * 0.12
+        };
+        ui.painter().turned(turn, |p| {
             p.shadow(a, 16., 22., Color::black(0.36));
             p.shadow(a, 16., 34., glow.fade(0.16 + hover * 0.22));
             p.gradient(a, 16., Color::hex(0x463333).fade(0.86), Color::hex(0x160f18).fade(0.92), vec2(0., 1.));
