@@ -41,6 +41,16 @@ jobs:
         run: cargo test --locked --workspace
       - name: Build release
         run: cargo build --locked --release --workspace
+      - name: Package Windows executables
+        if: runner.os == 'Windows'
+        run: ./scripts/package-windows.ps1
+      - name: Upload Windows executables
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rusty-Windows-x86_64
+          path: dist/windows/*.exe
+          if-no-files-found: error
       - name: Check Apple Silicon target
         if: runner.os == 'macOS'
         run: |

@@ -16,14 +16,15 @@ use windows_registry::{Transaction, CURRENT_USER};
 const KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Rusty";
 /// Whether Setup created the folder. One that was there before stays after an uninstall.
 const OWN_FOLDER: &str = "CreatedFolder";
-const TRAILER: &[u8; 16] = b"Rusty.Setup.v1";
+// Keep this marker in sync with scripts/package-windows.ps1.
+const TRAILER: [u8; b"Rusty.Setup.v1".len()] = *b"Rusty.Setup.v1";
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 pub fn is_setup(file: &mut File) -> io::Result<bool> {
     let mut tail = [0; TRAILER.len()];
     file.seek(SeekFrom::End(-(tail.len() as i64)))?;
     file.read_exact(&mut tail)?;
-    Ok(&tail == TRAILER)
+    Ok(tail == TRAILER)
 }
 
 fn copy_payload(source: &Path, dest: &Path) -> Result<()> {
@@ -461,7 +462,7 @@ mod tests {
         fs::create_dir_all(&dir)?;
         let setup = tmp.join("Renamed.exe");
         let payload = b"Portable test file, no trailer";
-        fs::write(&setup, [payload.as_slice(), TRAILER].concat())?;
+        fs::write(&setup, [payload.as_slice(), TRAILER.as_slice()].concat())?;
         let mut locations = Locations {
             key: format!(r"Software\RustyTest-{id}"),
             menu: tmp.join("Start.lnk"),
